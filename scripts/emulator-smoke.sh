@@ -64,6 +64,8 @@ if [ -n "$B" ]; then
   echo "tap took $((T1-T0)) ms"
   sleep 5
   shot 03-recording
+  adb shell dumpsys window windows | grep -B2 -A12 "app.goftar" | grep -E "Window #|mFrame|frame=|mHasSurface|isVisible|mAttrs" | head -20
+  adb shell wm size; adb shell wm density
   step "tap bubble to stop"
   adb shell input tap "$X" "$Y"
   sleep 6

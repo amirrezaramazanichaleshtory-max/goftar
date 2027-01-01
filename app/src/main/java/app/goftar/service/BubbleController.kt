@@ -176,6 +176,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
             lp.x = screenSize().width() - lpMic.width - service.dp(8f).roundToInt()
         }
         try { wm.updateViewLayout(c, lp) } catch (_: Throwable) {}
+        app.goftar.diag.Diag.log("bubble", "layout: panel=${p.visibility == View.VISIBLE} right=$anchoredToRight window x=${lp.x} y=${lp.y} screen=${screenSize().width()}x${screenSize().height()}")
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -203,6 +204,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
             scaler.onTouchEvent(e)
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
+                    app.goftar.diag.Diag.log("bubble", "touch down at ${e.rawX.toInt()},${e.rawY.toInt()} window ${lp.x},${lp.y} mode=${micView.mode}")
                     downX = e.rawX; downY = e.rawY; startX = lp.x; startY = lp.y
                     dragging = false; ptt = false; scaling = false
                     main.postDelayed(pttRunnable, longPress)
