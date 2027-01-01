@@ -93,16 +93,18 @@ class BubbleController(private val service: AccessibilityService, private val ca
             addView(text, android.widget.FrameLayout.LayoutParams(ctx.dp(220f).roundToInt(), android.widget.FrameLayout.LayoutParams.WRAP_CONTENT))
         }
         panelView.addView(scroller, LinearLayout.LayoutParams(ctx.dp(220f).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT))
-        val buttons = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END }
+        // Cancel and confirm sit in the panel's top row, far from the mic (which is bottom-aligned beside the panel),
+        // with a wide gap between them: they used to sit right next to the stop button and were easy to mis-tap.
+        val buttons = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_HORIZONTAL }
         fun btn(icon: Int, desc: Int, onClick: () -> Unit) = ImageButton(ctx).apply {
             setImageResource(icon); setColorFilter(Color.WHITE); contentDescription = ctx.getString(desc)
             background = roundedBackground(ctx, Color.parseColor("#33FFFFFF"), 16f)
             setOnClickListener { onClick() }
         }
-        val bs = ctx.dp(36f).roundToInt()
-        buttons.addView(btn(R.drawable.ic_close, R.string.cancel) { callbacks.onCancel() }, LinearLayout.LayoutParams(bs, bs).apply { marginEnd = ctx.dp(8f).roundToInt() })
+        val bs = ctx.dp(40f).roundToInt()
+        buttons.addView(btn(R.drawable.ic_close, R.string.cancel) { callbacks.onCancel() }, LinearLayout.LayoutParams(bs, bs).apply { marginEnd = ctx.dp(40f).roundToInt() })
         buttons.addView(btn(R.drawable.ic_check, R.string.confirm) { callbacks.onTapStop() }, LinearLayout.LayoutParams(bs, bs))
-        panelView.addView(buttons, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = ctx.dp(6f).roundToInt() })
+        panelView.addView(buttons, 0, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = ctx.dp(10f).roundToInt() })
 
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -110,7 +112,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
             // second tap (stop) missed it (found by the emulator test). The panel now grows upward, away from the
             // keyboard, and [keepMicInPlace] moves the window up by exactly the extra height so the mic never moves.
             gravity = Gravity.BOTTOM
-            addView(panelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(6f).roundToInt() })
+            addView(panelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(16f).roundToInt() })
             addView(micView, LinearLayout.LayoutParams(sizePx, sizePx))
         }
 
