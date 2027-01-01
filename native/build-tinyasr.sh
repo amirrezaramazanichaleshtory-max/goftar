@@ -30,13 +30,19 @@ done
 if [[ ! -d "$SRC/.git" ]]; then
   echo ">> cloning tinyasr"
   # The repository holds every language model (~3 GiB); fetch only what Goftar needs.
-  git clone --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git "$SRC"
+  # The directory may already exist without .git (CI's Rust cache restores target/ into it): clone beside it and
+  # move the repository in, keeping the cached build.
+  rm -rf "$SRC.clone"
+  git clone --filter=blob:none --no-checkout https://github.com/dkaraush/tinyasr.git "$SRC.clone"
+  mkdir -p "$SRC"
+  mv "$SRC.clone/.git" "$SRC/.git"
+  rm -rf "$SRC.clone"
   git -C "$SRC" sparse-checkout init --no-cone
   git -C "$SRC" sparse-checkout set /Cargo.toml /Cargo.lock /LICENSE /README.md /INTEGRATION.md /src/ /include/ \
     /models/en-fa.tzf.gz /models/fa.tzf.gz /models/silero_vad.onnx.gz /models/tinypar.tpar.gz
 fi
 git -C "$SRC" fetch --quiet origin "$COMMIT" 2>/dev/null || git -C "$SRC" fetch --quiet origin
-git -C "$SRC" -c advice.detachedHead=false checkout --quiet "$COMMIT"
+git -C "$SRC" -c advice.detachedHead=false checkout --quiet --force "$COMMIT"
 echo ">> tinyasr at $(git -C "$SRC" rev-parse HEAD)"
 
 # Header and license come from the pinned commit (source of truth).
