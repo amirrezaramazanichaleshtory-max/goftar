@@ -98,7 +98,9 @@ class BubbleController(private val service: AccessibilityService, private val ca
 
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
+            // TOP, not CENTER_VERTICAL: when the taller panel opened, a centred mic slid down under the finger, so the
+            // second tap (stop) missed it. Found by the emulator test; the mic now stays exactly where it was.
+            gravity = Gravity.TOP
             addView(panelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(6f).roundToInt() })
             addView(micView, LinearLayout.LayoutParams(sizePx, sizePx))
         }
@@ -171,7 +173,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
         if (anchoredToRight && p.visibility == View.VISIBLE) {
             // Keep the mic where it was: move the window left by the panel's width.
             c.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-            lp.x = screenSize().width() - c.measuredWidth - service.dp(4f).roundToInt()
+            lp.x = screenSize().width() - c.measuredWidth - service.dp(8f).roundToInt()
         } else if (anchoredToRight) {
             lp.x = screenSize().width() - lpMic.width - service.dp(8f).roundToInt()
         }
