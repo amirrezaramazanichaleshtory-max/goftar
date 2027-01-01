@@ -14,7 +14,7 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; }
 # from Goftar's own log line "[bubble] shown at X,Y size=Ndp".
 bubble_bounds() {
   adb shell dumpsys window windows > "$OUT/windows-$1.txt" 2>/dev/null
-  if ! grep -q "app.goftar" "$OUT/windows-$1.txt"; then return; fi
+  if ! grep -qE "Window\{[0-9a-f]+ u0 app\.goftar\}" "$OUT/windows-$1.txt"; then return; fi
   local line; line=$(adb logcat -d -s GoftarDiag:D | grep "\[bubble\] shown at" | tail -1)
   [ -z "$line" ] && return
   local x y dp dens px
@@ -82,7 +82,7 @@ step "hide keyboard: bubble must go away"
 adb shell input keyevent KEYCODE_BACK
 sleep 3
 adb shell dumpsys window windows > "$OUT/windows-hidden.txt" 2>/dev/null
-grep -q "app.goftar" "$OUT/windows-hidden.txt" && { echo "FAIL: bubble still shown without keyboard"; fail=1; }
+grep -qE "Window\{[0-9a-f]+ u0 app\.goftar\}" "$OUT/windows-hidden.txt" && { echo "FAIL: bubble still shown without keyboard"; fail=1; }
 
 step "ANR / crash check"
 adb logcat -d > "$OUT/logcat-full.txt"

@@ -58,6 +58,8 @@ class BubbleController(private val service: AccessibilityService, private val ca
     private var target: SnoozeTargetView? = null
     private var sizeDp = 56
     private var anchoredToRight = true
+    /** Window y while the panel is closed = where the mic sits on screen. */
+    private var micY = 0
 
     val isShown: Boolean get() = root != null
 
@@ -80,11 +82,17 @@ class BubbleController(private val service: AccessibilityService, private val ca
         panelView.addView(waveView, LinearLayout.LayoutParams(ctx.dp(200f).roundToInt(), ctx.dp(28f).roundToInt()))
         val text = TextView(ctx).apply {
             setTextColor(Color.WHITE); textSize = 15f; typeface = font
-            maxLines = 4; ellipsize = TextUtils.TruncateAt.START
+            // No maxLines/ellipsize: START ellipsizing does not work on multi-line text, so long dictations ran out of
+            // the box and the newest words were cut off. The text now scrolls inside a capped box, pinned to its end.
             textDirection = View.TEXT_DIRECTION_FIRST_STRONG_RTL
             hint = ctx.getString(R.string.bubble_listening); setHintTextColor(Color.parseColor("#99FFFFFF"))
         }
-        panelView.addView(text, LinearLayout.LayoutParams(ctx.dp(220f).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT))
+        val scroller = MaxHeightScrollView(ctx, ctx.dp(132f).roundToInt()).apply {
+            isVerticalScrollBarEnabled = true
+            isFillViewport = false
+            addView(text, android.widget.FrameLayout.LayoutParams(ctx.dp(220f).roundToInt(), android.widget.FrameLayout.LayoutParams.WRAP_CONTENT))
+        }
+        panelView.addView(scroller, LinearLayout.LayoutParams(ctx.dp(220f).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT))
         val buttons = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END }
         fun btn(icon: Int, desc: Int, onClick: () -> Unit) = ImageButton(ctx).apply {
             setImageResource(icon); setColorFilter(Color.WHITE); contentDescription = ctx.getString(desc)
@@ -98,9 +106,10 @@ class BubbleController(private val service: AccessibilityService, private val ca
 
         val container = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            // TOP, not CENTER_VERTICAL: when the taller panel opened, a centred mic slid down under the finger, so the
-            // second tap (stop) missed it. Found by the emulator test; the mic now stays exactly where it was.
-            gravity = Gravity.TOP
+            // BOTTOM, not CENTER_VERTICAL: when the taller panel opened, a centred mic slid down under the finger, so the
+            // second tap (stop) missed it (found by the emulator test). The panel now grows upward, away from the
+            // keyboard, and [keepMicInPlace] moves the window up by exactly the extra height so the mic never moves.
+            gravity = Gravity.BOTTOM
             addView(panelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(6f).roundToInt() })
             addView(micView, LinearLayout.LayoutParams(sizePx, sizePx))
         }
@@ -121,6 +130,10 @@ class BubbleController(private val service: AccessibilityService, private val ca
         try { wm.addView(container, lp) } catch (t: Throwable) { app.goftar.diag.Diag.log("bubble", "addView failed: ${t.javaClass.simpleName} ${t.message}"); return }
         app.goftar.diag.Diag.log("bubble", "shown at ${lp.x},${lp.y} size=${sizeDp}dp")
         root = container; mic = micView; panel = panelView; liveText = text; wave = waveView; params = lp
+        micY = lp.y
+        container.addOnLayoutChangeListener { _, _, top, _, bottom, _, oldTop, _, oldBottom ->
+            if (bottom - top != oldBottom - oldTop) main.post { keepMicInPlace() }
+        }
         updatePanelSide()
     }
 
@@ -135,6 +148,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
         val r = root ?: return
         val h = r.height.takeIf { it > 0 } ?: service.dp(sizeDp.toFloat()).roundToInt()
         lp.y = imeTop - h - service.dp(12f).roundToInt()
+        micY = lp.y
         try { wm.updateViewLayout(r, lp) } catch (_: Throwable) {}
     }
 
@@ -153,7 +167,10 @@ class BubbleController(private val service: AccessibilityService, private val ca
 
     fun setLive(text: String, level: Float) {
         val tv = liveText
-        if (tv != null && tv.text.toString() != text) tv.text = text
+        if (tv != null && tv.text.toString() != text) {
+            tv.text = text
+            (tv.parent as? android.widget.ScrollView)?.let { sv -> sv.post { sv.fullScroll(View.FOCUS_DOWN); keepMicInPlace() } }
+        }
         wave?.push(level)
         mic?.level = level
     }
@@ -177,8 +194,25 @@ class BubbleController(private val service: AccessibilityService, private val ca
         } else if (anchoredToRight) {
             lp.x = screenSize().width() - lpMic.width - service.dp(8f).roundToInt()
         }
+        if (p.visibility == View.VISIBLE) {
+            c.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            lp.y = (micY - (c.measuredHeight - lpMic.height)).coerceAtLeast(0)
+        } else {
+            lp.y = micY
+        }
         try { wm.updateViewLayout(c, lp) } catch (_: Throwable) {}
         app.goftar.diag.Diag.log("bubble", "layout: panel=${p.visibility == View.VISIBLE} right=$anchoredToRight window x=${lp.x} y=${lp.y} screen=${screenSize().width()}x${screenSize().height()}")
+    }
+
+    /** While the panel is open its height follows the text; shift the window so the mic stays where the finger is. */
+    private fun keepMicInPlace() {
+        val c = root ?: return
+        val p = panel ?: return
+        val m = mic ?: return
+        val lp = params ?: return
+        if (p.visibility != View.VISIBLE || !c.isAttachedToWindow) return
+        val y = (micY - (c.height - m.height)).coerceAtLeast(0)
+        if (y != lp.y) { lp.y = y; try { wm.updateViewLayout(c, lp) } catch (_: Throwable) {} }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -255,6 +289,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
         val minY = service.dp(24f).roundToInt()
         val maxY = maxOf(minY, screen.height() - container.height - service.dp(24f).roundToInt())
         lp.y = lp.y.coerceIn(minY, maxY)
+        micY = lp.y + (container.height - (mic?.height ?: container.height))
         if (container.isAttachedToWindow) try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
         updatePanelSide()
         callbacks.onMoved(lp.x, lp.y)
@@ -287,4 +322,11 @@ class BubbleController(private val service: AccessibilityService, private val ca
     private fun screenSize(): Rect =
         if (android.os.Build.VERSION.SDK_INT >= 30) wm.currentWindowMetrics.bounds
         else service.resources.displayMetrics.let { Rect(0, 0, it.widthPixels, it.heightPixels) }
+}
+
+/** A ScrollView that grows with its content up to [maxHeightPx], then scrolls. */
+private class MaxHeightScrollView(context: Context, private val maxHeightPx: Int) : android.widget.ScrollView(context) {
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        super.onMeasure(widthMeasureSpec, View.MeasureSpec.makeMeasureSpec(maxHeightPx, View.MeasureSpec.AT_MOST))
+    }
 }
