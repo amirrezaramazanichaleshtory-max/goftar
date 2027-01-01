@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">گفتار</string>
+    <string name="channel_mic">میکروفون گفتار</string>
+    <string name="a11y_summary">حباب دیکته‌ی گفتار را کنار صفحه‌کلید نشان می‌دهد و متن را در محل مکان‌نما می‌نویسد.</string>
+    <string name="a11y_description">گفتار فقط این‌ها را می‌خواند: کدام کادر متنی فوکوس دارد، این‌که کادر قابل ویرایش است و رمز عبور نیست، متن و جای مکان‌نمای همان کادر (برای درج متن)، نام بسته‌ی برنامه‌ی جلوی صفحه (برای برنامه‌های مستثنا و سبک نوشتار) و جای صفحه‌کلید (برای نمایش حباب). هیچ‌چیز ذخیره یا به جایی فرستاده نمی‌شود. صدای شما فقط روی گوشی پردازش می‌شود و هرگز ذخیره یا آپلود نمی‌شود.</string>
+    <string name="bubble_desc">دیکته با گفتار</string>
+    <string name="bubble_listening">در حال گوش دادن…</string>
+    <string name="cancel">لغو</string>
+    <string name="confirm">درج متن</string>
+    <string name="need_mic">اجازه‌ی میکروفون لازم است. گفتار را باز کنید.</string>
+    <string name="insert_failed">درج متن ممکن نشد؛ متن در تاریخچه‌ی گفتار هست.</string>
+    <string name="dictation_failed">دیکته انجام نشد: %1$s</string>
+    <string name="snoozed">حباب تا یک ساعت پنهان شد.</string>
+    <string name="notif_standby_title">گفتار آماده است</string>
+    <string name="notif_standby_text">حباب روی هر برنامه‌ای می‌تواند صدا را ضبط کند. صدا فقط روی گوشی پردازش می‌شود.</string>
+    <string name="notif_stop">توقف</string>
+    <string name="notif_needs_title">گفتار را آماده کنید</string>
+    <string name="notif_needs_text">اندروید اجازه نمی‌دهد ضبط از پس‌زمینه شروع شود. یک بار بزنید تا گفتار آماده شود.</string>
+    <string name="notif_needs_action">آماده‌سازی</string>
+</resources>

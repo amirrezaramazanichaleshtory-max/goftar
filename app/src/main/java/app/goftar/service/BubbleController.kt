@@ -1,0 +1,272 @@
+package app.goftar.service
+
+import android.accessibilityservice.AccessibilityService
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Color
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.graphics.Typeface
+import android.os.Handler
+import android.os.Looper
+import android.text.TextUtils
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
+import android.view.View
+import android.view.ViewConfiguration
+import android.view.WindowManager
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import app.goftar.R
+import kotlin.math.abs
+import kotlin.math.hypot
+import kotlin.math.roundToInt
+
+/**
+ * The floating bubble, drawn as a TYPE_ACCESSIBILITY_OVERLAY window (needs no SYSTEM_ALERT_WINDOW permission).
+ *
+ * Gestures on the mic: tap = start/stop, press and hold = push-to-talk (release to insert), drag = move (snaps to the
+ * nearest edge), drag onto the ✕ target = snooze, pinch = resize. While recording, a panel shows the waveform, the
+ * live text and cancel / confirm buttons.
+ */
+class BubbleController(private val service: AccessibilityService, private val callbacks: Callbacks) {
+
+    interface Callbacks {
+        fun onTapStart()
+        fun onTapStop()
+        fun onPushToTalkStart()
+        fun onPushToTalkEnd()
+        fun onCancel()
+        fun onSnooze()
+        fun onMoved(x: Int, y: Int)
+        fun onResized(sizeDp: Int)
+    }
+
+    private val wm = service.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val main = Handler(Looper.getMainLooper())
+    private val font = ResourcesCompat.getFont(service, R.font.vazirmatn) ?: Typeface.DEFAULT
+
+    private var root: LinearLayout? = null
+    private var mic: MicBubbleView? = null
+    private var panel: LinearLayout? = null
+    private var liveText: TextView? = null
+    private var wave: WaveformView? = null
+    private var params: WindowManager.LayoutParams? = null
+    private var target: SnoozeTargetView? = null
+    private var sizeDp = 56
+    private var anchoredToRight = true
+
+    val isShown: Boolean get() = root != null
+
+    fun show(sizeDp: Int, savedX: Int, savedY: Int, imeTop: Int?) {
+        this.sizeDp = sizeDp
+        if (root != null) { if (imeTop != null && savedY < 0) placeAboveIme(imeTop); return }
+        val ctx = service
+        val sizePx = ctx.dp(sizeDp.toFloat()).roundToInt()
+
+        val micView = MicBubbleView(ctx)
+        val panelView = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = roundedBackground(ctx, Color.parseColor("#EE16221F"), 18f)
+            val pad = ctx.dp(10f).roundToInt()
+            setPadding(pad, pad, pad, pad)
+            visibility = View.GONE
+            layoutDirection = View.LAYOUT_DIRECTION_RTL
+        }
+        val waveView = WaveformView(ctx)
+        panelView.addView(waveView, LinearLayout.LayoutParams(ctx.dp(200f).roundToInt(), ctx.dp(28f).roundToInt()))
+        val text = TextView(ctx).apply {
+            setTextColor(Color.WHITE); textSize = 15f; typeface = font
+            maxLines = 4; ellipsize = TextUtils.TruncateAt.START
+            textDirection = View.TEXT_DIRECTION_FIRST_STRONG_RTL
+            hint = ctx.getString(R.string.bubble_listening); setHintTextColor(Color.parseColor("#99FFFFFF"))
+        }
+        panelView.addView(text, LinearLayout.LayoutParams(ctx.dp(220f).roundToInt(), LinearLayout.LayoutParams.WRAP_CONTENT))
+        val buttons = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END }
+        fun btn(icon: Int, desc: Int, onClick: () -> Unit) = ImageButton(ctx).apply {
+            setImageResource(icon); setColorFilter(Color.WHITE); contentDescription = ctx.getString(desc)
+            background = roundedBackground(ctx, Color.parseColor("#33FFFFFF"), 16f)
+            setOnClickListener { onClick() }
+        }
+        val bs = ctx.dp(36f).roundToInt()
+        buttons.addView(btn(R.drawable.ic_close, R.string.cancel) { callbacks.onCancel() }, LinearLayout.LayoutParams(bs, bs).apply { marginEnd = ctx.dp(8f).roundToInt() })
+        buttons.addView(btn(R.drawable.ic_check, R.string.confirm) { callbacks.onTapStop() }, LinearLayout.LayoutParams(bs, bs))
+        panelView.addView(buttons, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = ctx.dp(6f).roundToInt() })
+
+        val container = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(panelView, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = ctx.dp(6f).roundToInt() })
+            addView(micView, LinearLayout.LayoutParams(sizePx, sizePx))
+        }
+
+        val lp = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            val screen = screenSize()
+            x = if (savedX >= 0) savedX else screen.width() - sizePx - ctx.dp(8f).roundToInt()
+            y = if (savedY >= 0) savedY else (imeTop ?: (screen.height() * 2 / 3)) - sizePx - ctx.dp(12f).roundToInt()
+        }
+        anchoredToRight = lp.x > screenSize().width() / 2
+        attachTouch(micView, container, lp)
+        try { wm.addView(container, lp) } catch (t: Throwable) { return }
+        root = container; mic = micView; panel = panelView; liveText = text; wave = waveView; params = lp
+        updatePanelSide()
+    }
+
+    fun hide() {
+        root?.let { try { wm.removeView(it) } catch (_: Throwable) {} }
+        hideTarget()
+        root = null; mic = null; panel = null; liveText = null; wave = null; params = null
+    }
+
+    private fun placeAboveIme(imeTop: Int) {
+        val lp = params ?: return
+        val r = root ?: return
+        val h = r.height.takeIf { it > 0 } ?: service.dp(sizeDp.toFloat()).roundToInt()
+        lp.y = imeTop - h - service.dp(12f).roundToInt()
+        try { wm.updateViewLayout(r, lp) } catch (_: Throwable) {}
+    }
+
+    fun setMode(mode: MicBubbleView.Mode) {
+        mic?.mode = mode
+        val showPanel = mode == MicBubbleView.Mode.RECORDING
+        panel?.visibility = if (showPanel) View.VISIBLE else View.GONE
+        if (!showPanel) { liveText?.text = ""; wave?.reset() }
+        updatePanelSide()
+    }
+
+    fun setLive(text: String, level: Float) {
+        liveText?.text = text
+        wave?.push(level)
+        mic?.level = level
+    }
+
+    /** The panel opens toward the middle of the screen. */
+    private fun updatePanelSide() {
+        val c = root ?: return
+        val p = panel ?: return
+        val m = mic ?: return
+        c.removeAllViews()
+        val lpPanel = p.layoutParams as? LinearLayout.LayoutParams ?: LinearLayout.LayoutParams(-2, -2)
+        val lpMic = m.layoutParams
+        lpPanel.marginStart = if (anchoredToRight) 0 else service.dp(6f).roundToInt()
+        lpPanel.marginEnd = if (anchoredToRight) service.dp(6f).roundToInt() else 0
+        if (anchoredToRight) { c.addView(p, lpPanel); c.addView(m, lpMic) } else { c.addView(m, lpMic); c.addView(p, lpPanel) }
+        val lp = params ?: return
+        if (anchoredToRight && p.visibility == View.VISIBLE) {
+            // Keep the mic where it was: move the window left by the panel's width.
+            c.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            lp.x = screenSize().width() - c.measuredWidth - service.dp(4f).roundToInt()
+        } else if (anchoredToRight) {
+            lp.x = screenSize().width() - lpMic.width - service.dp(8f).roundToInt()
+        }
+        try { wm.updateViewLayout(c, lp) } catch (_: Throwable) {}
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun attachTouch(micView: MicBubbleView, container: View, lp: WindowManager.LayoutParams) {
+        val slop = ViewConfiguration.get(service).scaledTouchSlop
+        val longPress = ViewConfiguration.getLongPressTimeout().toLong()
+        var downX = 0f; var downY = 0f; var startX = 0; var startY = 0
+        var dragging = false; var ptt = false; var scaling = false
+        val pttRunnable = Runnable { if (!dragging && !scaling) { ptt = true; callbacks.onPushToTalkStart() } }
+        val scaler = ScaleGestureDetector(service, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScaleBegin(d: ScaleGestureDetector): Boolean { scaling = true; main.removeCallbacks(pttRunnable); return true }
+            override fun onScale(d: ScaleGestureDetector): Boolean {
+                val newDp = (sizeDp * d.scaleFactor).roundToInt().coerceIn(40, 96)
+                if (newDp != sizeDp) {
+                    sizeDp = newDp
+                    val px = service.dp(newDp.toFloat()).roundToInt()
+                    micView.layoutParams = micView.layoutParams.apply { width = px; height = px }
+                    try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+                }
+                return true
+            }
+            override fun onScaleEnd(d: ScaleGestureDetector) { callbacks.onResized(sizeDp) }
+        })
+        micView.setOnTouchListener { _, e ->
+            scaler.onTouchEvent(e)
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = e.rawX; downY = e.rawY; startX = lp.x; startY = lp.y
+                    dragging = false; ptt = false; scaling = false
+                    main.postDelayed(pttRunnable, longPress)
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (scaling || ptt) return@setOnTouchListener true
+                    val dx = e.rawX - downX; val dy = e.rawY - downY
+                    if (!dragging && hypot(dx, dy) > slop) { dragging = true; main.removeCallbacks(pttRunnable); showTarget() }
+                    if (dragging) {
+                        lp.x = startX + dx.roundToInt(); lp.y = startY + dy.roundToInt()
+                        try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+                        target?.active = overTarget(e.rawX, e.rawY)
+                    }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    main.removeCallbacks(pttRunnable)
+                    when {
+                        scaling -> {}
+                        dragging -> {
+                            val snooze = overTarget(e.rawX, e.rawY)
+                            hideTarget()
+                            if (snooze) callbacks.onSnooze() else snapToEdge(container, lp)
+                        }
+                        ptt -> callbacks.onPushToTalkEnd()
+                        e.actionMasked == MotionEvent.ACTION_UP -> {
+                            if (micView.mode == MicBubbleView.Mode.RECORDING) callbacks.onTapStop() else callbacks.onTapStart()
+                        }
+                    }
+                    dragging = false; ptt = false
+                }
+            }
+            true
+        }
+    }
+
+    private fun snapToEdge(container: View, lp: WindowManager.LayoutParams) {
+        val screen = screenSize()
+        val w = container.width
+        anchoredToRight = lp.x + w / 2 > screen.width() / 2
+        lp.x = if (anchoredToRight) screen.width() - w - service.dp(8f).roundToInt() else service.dp(8f).roundToInt()
+        lp.y = lp.y.coerceIn(service.dp(24f).roundToInt(), screen.height() - container.height - service.dp(24f).roundToInt())
+        try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+        updatePanelSide()
+        callbacks.onMoved(lp.x, lp.y)
+    }
+
+    private fun showTarget() {
+        if (target != null) return
+        val size = service.dp(64f).roundToInt()
+        val v = SnoozeTargetView(service)
+        val lp = WindowManager.LayoutParams(size, size, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, PixelFormat.TRANSLUCENT).apply {
+            gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
+            y = service.dp(48f).roundToInt()
+        }
+        try { wm.addView(v, lp); target = v } catch (_: Throwable) {}
+    }
+
+    private fun hideTarget() {
+        target?.let { try { wm.removeView(it) } catch (_: Throwable) {} }
+        target = null
+    }
+
+    private fun overTarget(rawX: Float, rawY: Float): Boolean {
+        val s = screenSize()
+        val cx = s.width() / 2f
+        val cy = s.height() - service.dp(48f) - service.dp(32f)
+        return abs(rawX - cx) < service.dp(56f) && abs(rawY - cy) < service.dp(56f)
+    }
+
+    private fun screenSize(): Rect =
+        if (android.os.Build.VERSION.SDK_INT >= 30) wm.currentWindowMetrics.bounds
+        else service.resources.displayMetrics.let { Rect(0, 0, it.widthPixels, it.heightPixels) }
+}

@@ -1,0 +1,208 @@
+{
+ "sentences": [
+  {
+   "text": "امروز یه meeting دارم و باید pull request رو review کنم",
+   "english": [
+    "meeting",
+    "pull",
+    "request",
+    "review"
+   ]
+  },
+  {
+   "text": "deadline این task فردا صبحه",
+   "english": [
+    "deadline",
+    "task"
+   ]
+  },
+  {
+   "text": "لطفا قبل از deploy یه code review انجام بده",
+   "english": [
+    "deploy",
+    "code",
+    "review"
+   ]
+  },
+  {
+   "text": "این bug رو توی backend پیدا کردم",
+   "english": [
+    "bug",
+    "backend"
+   ]
+  },
+  {
+   "text": "من feedback شما رو توی Slack دیدم",
+   "english": [
+    "feedback",
+    "Slack"
+   ]
+  },
+  {
+   "text": "فردا یه presentation برای CEO داریم",
+   "english": [
+    "presentation",
+    "CEO"
+   ]
+  },
+  {
+   "text": "این feature هنوز روی production نرفته",
+   "english": [
+    "feature",
+    "production"
+   ]
+  },
+  {
+   "text": "لینک GitHub رو برام بفرست",
+   "english": [
+    "GitHub"
+   ]
+  },
+  {
+   "text": "باید database رو backup بگیریم",
+   "english": [
+    "database",
+    "backup"
+   ]
+  },
+  {
+   "text": "کلاینت گفت budget پروژه کمه",
+   "english": [
+    "budget"
+   ]
+  },
+  {
+   "text": "بعد از standup یه call کوتاه داریم",
+   "english": [
+    "standup",
+    "call"
+   ]
+  },
+  {
+   "text": "این hotfix رو الان merge کن",
+   "english": [
+    "hotfix",
+    "merge"
+   ]
+  },
+  {
+   "text": "برای interview فردا resume رو آپدیت کن",
+   "english": [
+    "interview",
+    "resume"
+   ]
+  },
+  {
+   "text": "من از laptop جدیدم خیلی راضیم",
+   "english": [
+    "laptop"
+   ]
+  },
+  {
+   "text": "اپلیکیشن بعد از update کرش می‌کنه",
+   "english": [
+    "update"
+   ]
+  },
+  {
+   "text": "این هفته sprint جدید شروع میشه",
+   "english": [
+    "sprint"
+   ]
+  },
+  {
+   "text": "لطفا notification ها رو خاموش کن",
+   "english": [
+    "notification"
+   ]
+  },
+  {
+   "text": "یه screenshot از dashboard برام بفرست",
+   "english": [
+    "screenshot",
+    "dashboard"
+   ]
+  },
+  {
+   "text": "ددلاین submission مقاله آخر ماهه",
+   "english": [
+    "submission"
+   ]
+  },
+  {
+   "text": "با manager درباره promotion صحبت کردم",
+   "english": [
+    "manager",
+    "promotion"
+   ]
+  },
+  {
+   "text": "این story رو توی Instagram دیدی؟",
+   "english": [
+    "story",
+    "Instagram"
+   ]
+  },
+  {
+   "text": "فردا weekend میریم کوه",
+   "english": [
+    "weekend"
+   ]
+  },
+  {
+   "text": "پسورد Wi-Fi رو عوض کردم",
+   "english": [
+    "Wi-Fi"
+   ]
+  },
+  {
+   "text": "روی ChatGPT یه prompt جدید نوشتم",
+   "english": [
+    "ChatGPT",
+    "prompt"
+   ]
+  },
+  {
+   "text": "باید configuration سرور رو چک کنیم",
+   "english": [
+    "configuration"
+   ]
+  },
+  {
+   "text": "این project رو با Python نوشتم",
+   "english": [
+    "project",
+    "Python"
+   ]
+  },
+  {
+   "text": "فایل PDF رو توی Google Drive گذاشتم",
+   "english": [
+    "PDF",
+    "Google",
+    "Drive"
+   ]
+  },
+  {
+   "text": "برای startup مون یه investor پیدا شد",
+   "english": [
+    "startup",
+    "investor"
+   ]
+  },
+  {
+   "text": "این playlist رو توی Spotify گوش بده",
+   "english": [
+    "playlist",
+    "Spotify"
+   ]
+  },
+  {
+   "text": "لطفا follow up این ایمیل رو انجام بده",
+   "english": [
+    "follow",
+    "up"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,611 @@
+# English words common in Persian speech and the Persian-script spellings a recognizer writes for them.
+# Format: English | spelling; spelling; ... | category
+# Generate app/src/main/assets/lexicon_en_fa.json with: python3 scripts/build_lexicon.py
+# Single-word spellings must not be ordinary Persian words (پول, رو, کار ...): such words only appear inside phrases.
+
+## tech
+pull request | پول ریکوئست; پول ریکویست; پول رکوئست; پول‌ریکوئست; پول ریکوست | tech
+merge request | مرج ریکوئست; مرج ریکویست | tech
+review | ریویو; ری‌ویو; رویو; ریوییو | tech
+code review | کد ریویو; کدریویو; کد رویو | tech
+commit | کامیت; کمیت | tech
+push | پوش; پووش | tech
+merge | مرج; مِرج | tech
+branch | برنچ | tech
+repository | ریپازیتوری; ریپوزیتوری; ریپوزیتوری | tech
+repo | ریپو | tech
+GitHub | گیت هاب; گیتهاب; گیت‌هاب | tech
+GitLab | گیت لب; گیتلب; گیت‌لب | tech
+deploy | دیپلوی; دپلوی | tech
+deployment | دیپلویمنت; دیپلوی منت | tech
+release | ریلیز | tech
+build | بیلد | tech
+debug | دیباگ; دی‌باگ | tech
+bug | باگ | tech
+fix | فیکس | tech
+hotfix | هات فیکس; هات‌فیکس | tech
+feature | فیچر; فیچِر | tech
+issue | ایشو; ایشیو | tech
+ticket | تیکت | tech
+sprint | اسپرینت | tech
+backlog | بک لاگ; بکلاگ; بک‌لاگ | tech
+standup | استندآپ; استند آپ; استنداپ | tech
+scrum | اسکرام | tech
+agile | اجایل; اجیل | tech
+Jira | جیرا | tech
+Confluence | کانفلوئنس; کانفلوانس | tech
+backend | بک اند; بکند; بک‌اند | tech
+frontend | فرانت اند; فرانتند; فرانت‌اند | tech
+full stack | فول استک; فول‌استک | tech
+API | ای پی آی; ای‌پی‌آی; اِی پی آی | tech
+endpoint | اندپوینت; اند پوینت | tech
+request | ریکوئست; ریکویست | tech
+response | ریسپانس; رسپانس | tech
+server | سرور | tech
+client | کلاینت | tech
+database | دیتابیس; دیتا بیس | tech
+query | کوئری; کوئِری | tech
+caching | کشینگ | tech
+cloud | کلاد | tech
+container | کانتینر | tech
+Docker | داکر | tech
+Kubernetes | کوبرنتیز; کوبرنیتیز; کیوبرنتیز | tech
+cluster | کلاستر | tech
+pipeline | پایپ لاین; پایپلاین; پایپ‌لاین | tech
+CI/CD | سی آی سی دی; سی‌آی‌سی‌دی | tech
+framework | فریمورک; فریم ورک | tech
+library | لایبرری; لایبراری | tech
+package | پکیج | tech
+dependency | دیپندنسی; دیپندنسی‌ | tech
+version | ورژن | tech
+update | آپدیت; اپدیت | tech
+upgrade | آپگرید; آپ‌گرید; اپگرید | tech
+install | اینستال | tech
+config | کانفیگ | tech
+configuration | کانفیگوریشن; کانفیگیوریشن | tech
+setting | ستینگ | tech
+settings | ستینگز; ستینگ‌ها | tech
+log | لاگ | tech
+login | لاگین; لاگ این | tech
+logout | لاگ اوت; لاگ‌اوت | tech
+password | پسورد | tech
+username | یوزرنیم; یوزر نیم | tech
+user | یوزر | tech
+admin | ادمین | tech
+dashboard | داشبورد | tech
+panel | پنل | tech
+interface | اینترفیس | tech
+UI | یو آی; یوآی | tech
+UX | یو ایکس; یوایکس | tech
+design | دیزاین | tech
+designer | دیزاینر | tech
+developer | دولوپر; دِوِلوپر; دیولوپر | tech
+development | دولوپمنت; دیولوپمنت | tech
+programmer | پروگرمر | tech
+software | سافت ور; سافتور; سافت‌ور | tech
+hardware | هارد ور; هاردور; هارد‌ور | tech
+laptop | لپ تاپ; لپتاپ; لپ‌تاپ | tech
+tablet | تبلت | tech
+monitor | مانیتور | tech
+keyboard | کیبورد | tech
+headphone | هدفون | tech
+headset | هدست | tech
+charger | شارژر | tech
+Wi-Fi | وای فای; وایفای; وای‌فای | tech
+Bluetooth | بلوتوث; بلوتوس | tech
+router | روتر | tech
+modem | مودم | tech
+network | نتورک | tech
+VPN | وی پی ان; وی‌پی‌ان | tech
+proxy | پروکسی | tech
+browser | براوزر; بروزر | tech
+download | دانلود | tech
+upload | آپلود; اپلود | tech
+online | آنلاین; انلاین | tech
+offline | آفلاین; افلاین | tech
+app | اپ; اَپ | tech
+application | اپلیکیشن; اپلیکیشن‌ | tech
+notification | نوتیفیکیشن; نوتیف | tech
+widget | ویجت | tech
+screenshot | اسکرین شات; اسکرینشات; اسکرین‌شات | tech
+screen | اسکرین | tech
+backup | بک آپ; بکاپ; بک‌آپ | tech
+storage | استوریج | tech
+hard disk | هارد دیسک; هارددیسک | tech
+SSD | اس اس دی; اس‌اس‌دی | tech
+CPU | سی پی یو; سی‌پی‌یو | tech
+GPU | جی پی یو; جی‌پی‌یو | tech
+Python | پایتون | tech
+JavaScript | جاوا اسکریپت; جاوااسکریپت | tech
+TypeScript | تایپ اسکریپت; تایپسکریپت | tech
+Java | جاوا | tech
+Kotlin | کاتلین; کوتلین | tech
+Swift | سوئیفت; سویفت | tech
+React | ری اکت; ریاکت; ری‌اکت | tech
+Node.js | نود جی اس; نود جی‌اس | tech
+Django | جنگو | tech
+Flutter | فلاتر | tech
+Android | اندروید; اندرووید | tech
+iOS | آی او اس; آی‌او‌اس | tech
+Linux | لینوکس | tech
+Windows | ویندوز | tech
+macOS | مک او اس; مک‌او‌اس | tech
+terminal | ترمینال | tech
+script | اسکریپت | tech
+function | فانکشن | tech
+object | آبجکت; ابجکت | tech
+variable | وریبل; ورییبل | tech
+string | استرینگ | tech
+loop | لوپ | tech
+refactor | ریفکتور; ری‌فکتور | tech
+unit test | یونیت تست; یونیت‌تست | tech
+test case | تست کیس; تست‌کیس | tech
+QA | کیو ای; کیو‌ای | tech
+production | پروداکشن | tech
+staging | استیجینگ | tech
+environment | انوایرونمنت; اینوایرونمنت | tech
+machine learning | ماشین لرنینگ; ماشین‌لرنینگ | tech
+deep learning | دیپ لرنینگ; دیپ‌لرنینگ | tech
+AI | ای آی; ای‌آی | tech
+prompt | پرامپت | tech
+chatbot | چت بات; چتبات; چت‌بات | tech
+dataset | دیتاست; دیتا ست | tech
+data | دیتا | tech
+big data | بیگ دیتا | tech
+analytics | آنالیتیکس; انالیتیکس | tech
+open source | اوپن سورس; اپن سورس; اوپن‌سورس | tech
+source code | سورس کد; سورس‌کد | tech
+cybersecurity | سایبرسکیوریتی; سایبر سکیوریتی | tech
+security | سکیوریتی | tech
+firewall | فایروال | tech
+hack | هک | tech
+hacker | هکر | tech
+token | توکن | tech
+blockchain | بلاک چین; بلاکچین; بلاک‌چین | tech
+crypto | کریپتو | tech
+Bitcoin | بیت کوین; بیتکوین; بیت‌کوین | tech
+wallet | والت | tech
+startup | استارتاپ; استارت آپ; استارت‌آپ | tech
+microservice | میکروسرویس; مایکروسرویس | tech
+plugin | پلاگین | tech
+extension | اکستنشن | tech
+template | تمپلیت | tech
+layout | لی‌اوت; لی اوت | tech
+responsive | ریسپانسیو | tech
+font | فونت | tech
+icon | آیکون; آیکن | tech
+mockup | ماکاپ; ماک آپ | tech
+prototype | پروتوتایپ | tech
+wireframe | وایرفریم | tech
+Figma | فیگما | tech
+Photoshop | فتوشاپ | tech
+Excel | اکسل | tech
+PowerPoint | پاورپوینت; پاور پوینت | tech
+PDF | پی دی اف; پی‌دی‌اف | tech
+spreadsheet | اسپردشیت | tech
+reset | ریست | tech
+restart | ریستارت | tech
+crash | کرش | tech
+lag | لگ | tech
+ping | پینگ | tech
+bandwidth | بندویدث | tech
+latency | لیتنسی | tech
+performance | پرفورمنس; پرفرمنس | tech
+scalable | اسکیلبل | tech
+feedback | فیدبک; فید بک | tech
+bot | بات | tech
+
+## work
+meeting | میتینگ; میتینگ‌ | work
+deadline | ددلاین; دِدلاین; دد لاین | work
+task | تسک | work
+project | پراجکت; پروجکت | work
+project manager | پراجکت منیجر; پروجکت منیجر | work
+manager | منیجر | work
+team lead | تیم لید; تیم‌لید | work
+lead | لید | work
+CEO | سی ای او; سی‌ای‌او | work
+CTO | سی تی او; سی‌تی‌او | work
+HR | اچ آر; اچ‌آر | work
+product manager | پروداکت منیجر; پروداکت‌منیجر | work
+product | پروداکت | work
+roadmap | رودمپ; رود مپ | work
+plan | پلن | work
+schedule | اسکجول; اسکچول | work
+call | کال | work
+video call | ویدیو کال; ویدئو کال | work
+conference call | کنفرانس کال | work
+presentation | پرزنتیشن; پرزنتیشن‌ | work
+present | پرزنت | work
+slide | اسلاید | work
+report | ریپورت | work
+update meeting | آپدیت میتینگ | work
+one on one | وان آن وان; وان‌آن‌وان | work
+follow up | فالوآپ; فالو آپ; فالوپ | work
+double check | دابل چک; دابل‌چک | work
+confirm | کانفرم | work
+cancel | کنسل | work
+reschedule | ری‌اسکجول; ری اسکجول | work
+approve | اپروو; اپروف | work
+approval | اپروال | work
+brainstorm | برین استورم; برینستورم | work
+workshop | ورکشاپ | work
+webinar | وبینار | work
+interview | اینترویو; اینتروییو | work
+resume | رزومه کاری | work
+CV | سی وی; سی‌وی | work
+LinkedIn | لینکدین; لینکداین | work
+job offer | جاب آفر; جاب افر | work
+offer | آفر | work
+salary | سلری | work
+bonus | بونوس | work
+remote | ریموت | work
+hybrid | هیبرید | work
+freelance | فریلنس | work
+freelancer | فریلنسر | work
+client meeting | کلاینت میتینگ | work
+customer | کاستومر; کاستمر | work
+support | ساپورت | work
+marketing | مارکتینگ | work
+digital marketing | دیجیتال مارکتینگ | work
+SEO | سئو | work
+content | کانتنت | work
+content creator | کانتنت کریتور; کانتنت کریئیتور | work
+campaign | کمپین | work
+brand | برند | work
+branding | برندینگ | work
+sales | سیلز | work
+target | تارگت | work
+KPI | کی پی آی; کی‌پی‌آی | work
+OKR | او کی آر; اوکی‌آر | work
+budget | باجت | work
+invoice | اینویس | work
+contract | کانترکت | work
+deal | دیل | work
+partner | پارتنر | work
+stakeholder | استیک هولدر; استیکهولدر | work
+investor | اینوستور | work
+pitch deck | پیچ دک; پیچ‌دک | work
+business | بیزینس; بیزنس | work
+business plan | بیزینس پلن; بیزنس پلن | work
+startup founder | استارتاپ فاندر | work
+founder | فاندر | work
+co-founder | کوفاندر; کو فاندر | work
+intern | اینترن | work
+internship | اینترنشیپ | work
+senior | سینیور; سنیور | work
+junior | جونیور; جونیر | work
+mid-level | مید لول | work
+skill | اسکیل | work
+soft skill | سافت اسکیل | work
+networking | نتورکینگ | work
+office | آفیس | work
+workspace | ورک اسپیس; ورک‌اسپیس | work
+coworking | کوورکینگ; کو ورکینگ | work
+overtime | اورتایم | work
+full time | فول تایم; فول‌تایم | work
+part time | پارت تایم; پارت‌تایم | work
+onboarding | آنبوردینگ; انبوردینگ | work
+training | ترینینگ | work
+mentor | منتور | work
+performance review | پرفورمنس ریویو | work
+promotion | پروموشن | work
+resignation | رزیگنیشن | work
+email | ایمیل | work
+inbox | اینباکس | work
+spam | اسپم | work
+attachment | اتچمنت | work
+forward | فوروارد | work
+reply | ریپلای | work
+CC | سی سی; سی‌سی | work
+calendar | کلندر | work
+reminder | ریمایندر | work
+note | نوت | work
+to-do list | تودو لیست; تو دو لیست | work
+checklist | چک لیست; چک‌لیست | work
+priority | پرایوریتی | work
+urgent | ارجنت | work
+ASAP | ای‌سپ; اِی سپ | work
+OK | اوکی; اوکِی | work
+
+## social
+real life | ریل لایف | social
+like | لایک | social
+comment | کامنت | social
+follow | فالو | social
+follower | فالوور; فالوئر | social
+unfollow | آنفالو; انفالو | social
+story | استوری | social
+reel | ریلز | social
+live | لایو | social
+hashtag | هشتگ | social
+tag | تگ | social
+mention | منشن | social
+DM | دی ام | social
+direct | دایرکت | social
+profile | پروفایل | social
+bio | بایو | social
+selfie | سلفی | social
+emoji | ایموجی | social
+sticker | استیکر | social
+meme | میم | social
+vlog | ولاگ | social
+vlogger | ولاگر | social
+blogger | بلاگر | social
+influencer | اینفلوئنسر; اینفلوانسر | social
+podcast | پادکست | social
+channel | چنل | social
+group | گروپ | social
+subscribe | سابسکرایب | social
+subscriber | سابسکرایبر | social
+view | ویو | social
+trend | ترند | social
+viral | وایرال | social
+fan page | فن پیج; فن‌پیج | social
+online shop | آنلاین شاپ | social
+cool | کول | social
+nice | نایس | social
+thanks | تنکس | social
+thank you | تنک یو; تنکیو | social
+please | پلیز | social
+bye bye | بای بای | social
+birthday | برثدی | social
+weekend | ویکند; ویک‌اند | social
+chill | چیل | social
+vibe | وایب | social
+crush | کراش | social
+date | دیت | social
+single | سینگل | social
+friend zone | فرندزون; فرند زون | social
+cringe | کرینج | social
+random | رندوم | social
+spoiler | اسپویلر | social
+season | سیزن | social
+episode | اپیزود | social
+playlist | پلی لیست; پلی‌لیست | social
+gamer | گیمر | social
+game | گیم | social
+gameplay | گیم پلی; گیم‌پلی | social
+level | لول | social
+skin | اسکین | social
+online game | آنلاین گیم | social
+streamer | استریمر | social
+stream | استریم | social
+workout | ورک اوت; ورک‌اوت | social
+gym | جیم | social
+fitness | فیتنس | social
+diet | دایت | social
+vegan | وگان | social
+brunch | برانچ | social
+coffee shop | کافی شاپ; کافی‌شاپ | social
+take away | تیک اوی; تیک‌اوی | social
+delivery | دلیوری | social
+booking | بوکینگ | social
+check-in | چک این; چک‌این | social
+check-out | چک اوت; چک‌اوت | social
+online shopping | آنلاین شاپینگ | social
+shopping | شاپینگ | social
+discount code | دیسکانت کد | social
+discount | دیسکانت | social
+cashback | کش بک; کشبک | social
+voucher | واچر | social
+gift card | گیفت کارت | social
+fashion | فشن | social
+style | استایل | social
+outfit | اوت فیت; اوتفیت | social
+makeup | میکاپ; میک آپ | social
+skincare | اسکین کر; اسکینکر | social
+lifestyle | لایف استایل; لایف‌استایل | social
+mood | مود | social
+stress | استرس | social
+deadline stress | ددلاین استرس | social
+burnout | برن اوت; برنات | social
+motivation | موتیویشن | social
+goal | گول | social
+challenge | چلنج | social
+experience | اکسپریینس; اکسپرینس | social
+topic | تاپیک | social
+point | پوینت | social
+fake | فیک | social
+vs | ورسس | social
+happy birthday | هپی برثدی; هپی برث‌دی | social
+good luck | گود لاک; گودلاک | social
+good night | گود نایت; گودنایت | social
+good morning | گود مورنینگ | social
+miss you | میس یو | social
+love you | لاو یو | social
+by the way | بای د وی; بای‌دِوی | social
+anyway | اِنی‌وی; انی وی | social
+actually | اکچوالی | social
+literally | لیترالی | social
+basically | بیسیکالی | social
+exactly | اگزکتلی | social
+whatever | واتور; واتِوِر | social
+no problem | نو پرابلم | social
+OMG | او ام جی | social
+
+## brands
+Google | گوگل | brands
+Google Meet | گوگل میت | brands
+Google Drive | گوگل درایو | brands
+Google Docs | گوگل داکس | brands
+Google Sheets | گوگل شیتس; گوگل شیت | brands
+Gmail | جیمیل; جی میل | brands
+YouTube | یوتیوب | brands
+Instagram | اینستاگرام | brands
+Telegram | تلگرام | brands
+WhatsApp | واتساپ; واتس اپ; واتس‌اپ | brands
+Twitter | توییتر; تویتر | brands
+Facebook | فیسبوک; فیس بوک; فیس‌بوک | brands
+TikTok | تیک تاک; تیکتاک; تیک‌تاک | brands
+Snapchat | اسنپ چت; اسنپچت | brands
+Discord | دیسکورد | brands
+Slack | اسلک | brands
+Skype | اسکایپ | brands
+Microsoft | مایکروسافت | brands
+Microsoft Teams | مایکروسافت تیمز | brands
+Teams | تیمز | brands
+Outlook | اوتلوک; آوتلوک | brands
+Apple | اپل | brands
+iPhone | آیفون | brands
+iPad | آیپد | brands
+MacBook | مک بوک; مکبوک; مک‌بوک | brands
+AirPods | ایرپادز; ایرپاد | brands
+Apple Watch | اپل واچ | brands
+Samsung | سامسونگ | brands
+Galaxy | گلکسی | brands
+Xiaomi | شیائومی | brands
+Huawei | هواوی | brands
+Nokia | نوکیا | brands
+Sony | سونی | brands
+PlayStation | پلی استیشن; پلی‌استیشن | brands
+Xbox | ایکس باکس; ایکسباکس | brands
+Nintendo | نینتندو | brands
+Netflix | نتفلیکس | brands
+Spotify | اسپاتیفای | brands
+Amazon | آمازون | brands
+eBay | ای بی | brands
+Uber | اوبر | brands
+Airbnb | ایربی‌ان‌بی; ایر بی ان بی | brands
+Tesla | تسلا | brands
+OpenAI | اوپن ای آی; اوپن‌ای‌آی | brands
+ChatGPT | چت جی پی تی; چت‌جی‌پی‌تی | brands
+GPT | جی پی تی; جی‌پی‌تی | brands
+Gemini | جمنای | brands
+Copilot | کوپایلت; کو پایلت | brands
+Notion | نوشن | brands
+Trello | ترلو | brands
+Asana | آسانا | brands
+Canva | کانوا | brands
+Dropbox | دراپ باکس; دراپباکس | brands
+AWS | ای دبلیو اس; ای‌دبلیو‌اس | brands
+Azure | اژور; آژور | brands
+Firebase | فایربیس | brands
+Stack Overflow | استک اورفلو; استک‌اورفلو | brands
+Medium | مدیوم | brands
+Wikipedia | ویکی پدیا; ویکیپدیا; ویکی‌پدیا | brands
+Chrome | کروم | brands
+Firefox | فایرفاکس | brands
+Safari | سافاری | brands
+Visual Studio Code | ویژوال استودیو کد | brands
+VS Code | وی اس کد; وی‌اس‌کد | brands
+Android Studio | اندروید استودیو | brands
+Postman | پستمن | brands
+Nike | نایکی | brands
+Adidas | آدیداس | brands
+Zara | زارا | brands
+Starbucks | استارباکس | brands
+McDonald's | مک دونالد; مکدونالد | brands
+Coca-Cola | کوکاکولا | brands
+PayPal | پی پال; پی‌پال | brands
+Mastercard | مسترکارت; مستر کارت | brands
+Binance | بایننس | brands
+Digikala | دیجی کالا; دیجیکالا; دیجی‌کالا | brands
+Snapp | اسنپ | brands
+Tapsi | تپسی | brands
+Aparat | آپارات | brands
+Rubika | روبیکا | brands
+Eitaa | ایتا | brands
+Reddit | ردیت | brands
+Pinterest | پینترست | brands
+Twitch | توییچ | brands
+Steam | استیم | brands
+Duolingo | دولینگو | brands
+Coursera | کورسرا | brands
+Udemy | یودمی | brands
+
+## misc
+online meeting | آنلاین میتینگ | misc
+deadline extension | ددلاین اکستنشن | misc
+weekend plan | ویکند پلن | misc
+time management | تایم منیجمنت | misc
+management | منیجمنت | misc
+leadership | لیدرشیپ | misc
+teamwork | تیم ورک; تیم‌ورک | misc
+multitasking | مولتی تسکینگ | misc
+productivity | پروداکتیویتی | misc
+focus | فوکوس | misc
+break | بریک | misc
+lunch break | لانچ بریک | misc
+coffee break | کافی بریک | misc
+ok google | اوکی گوگل | misc
+smart watch | اسمارت واچ | misc
+smartphone | اسمارت فون; اسمارتفون | misc
+power bank | پاور بانک; پاوربانک | misc
+USB | یو اس بی; یو‌اس‌بی | misc
+Type-C | تایپ سی | misc
+HDMI | اچ دی ام آی | misc
+flash drive | فلش درایو | misc
+QR code | کیو آر کد; کیوآر کد | misc
+URL | یو آر ال; یو‌آر‌ال | misc
+domain | دامین | misc
+hosting | هاستینگ | misc
+host | هاست | misc
+website | وبسایت; وب سایت | misc
+web | وب | misc
+blog | بلاگ | misc
+landing page | لندینگ پیج; لندینگ‌پیج | misc
+homepage | هوم پیج; هوم‌پیج | misc
+order | اوردر | misc
+tracking | ترکینگ | misc
+tracking code | ترکینگ کد | misc
+shipping | شیپینگ | misc
+refund | ریفاند | misc
+subscription | سابسکریپشن | misc
+premium | پریمیوم | misc
+free trial | فری تریال | misc
+account | اکانت | misc
+sign up | ساین آپ; ساینآپ | misc
+sign in | ساین این | misc
+verify | وریفای | misc
+verification code | وریفیکیشن کد | misc
+two-factor | تو فکتور | misc
+privacy | پرایوسی | misc
+policy | پالیسی | misc
+terms | ترمز اند کاندیشنز | misc
+feedback form | فیدبک فرم | misc
+survey | سروی | misc
+deadline day | ددلاین دی | misc
+event | ایونت | misc
+ticket booking | تیکت بوکینگ | misc
+visa appointment | ویزا اپوینتمنت | misc
+appointment | اپوینتمنت; اپوینتمنت‌ | misc
+apply | اپلای | misc
+application form | اپلیکیشن فرم | misc
+admission | ادمیشن | misc
+fund | فاند | misc
+funding | فاندینگ | misc
+scholarship | اسکالرشیپ | misc
+supervisor | سوپروایزر | misc
+professor | پروفسور | misc
+paper | پیپر | misc
+PhD | پی اچ دی; پی‌اچ‌دی | misc
+master's | مستر | misc
+bachelor's | بچلر | misc
+IELTS | آیلتس | misc
+TOEFL | تافل | misc
+GRE | جی آر ای | misc
+GPA | جی پی ای | misc
+deadline submission | ددلاین سابمیشن | misc
+submission | سابمیشن | misc
+submit | سابمیت | misc
+journal | ژورنال | misc
+abstract | ابسترکت | misc
+overview | اوورویو | misc
+summary | سامری | misc
+brief | بریف | misc
+case study | کیس استادی | misc
+research | ریسرچ | misc
+insight | اینسایت | misc
+benchmark | بنچمارک | misc
+dashboard report | داشبورد ریپورت | misc
+chart | چارت | misc
+graph | گراف | misc
+metric | متریک | misc
+growth | گروث | misc
+revenue | رونیو | misc
+profit | پرافیت | misc
+cost | کاست | misc
+pricing | پرایسینگ | misc
+price | پرایس | misc
+plan premium | پلن پریمیوم | misc

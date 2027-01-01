@@ -1,0 +1,4507 @@
+{
+ "version": 1,
+ "never_convert": [
+  "تلفن",
+  "تلویزیون",
+  "رادیو",
+  "کامپیوتر",
+  "اینترنت",
+  "موبایل",
+  "فایل",
+  "سایت",
+  "تست",
+  "پست",
+  "چت",
+  "کد",
+  "بانک",
+  "دکتر",
+  "پارک",
+  "فیلم",
+  "ماشین",
+  "اتوبوس",
+  "تاکسی",
+  "مترو",
+  "هتل",
+  "کافه",
+  "رستوران",
+  "پیتزا",
+  "ساندویچ",
+  "کیک",
+  "تیم",
+  "فوتبال",
+  "والیبال",
+  "بسکتبال",
+  "کلاس",
+  "پلیس",
+  "لامپ",
+  "باتری",
+  "شارژ",
+  "سینما",
+  "تئاتر",
+  "کنسرت",
+  "کارت",
+  "استرس",
+  "سریال",
+  "گراف",
+  "چارت",
+  "هک",
+  "پنل",
+  "پول",
+  "رو",
+  "ریز",
+  "کار",
+  "بار",
+  "تور",
+  "مد",
+  "سس",
+  "سوپ",
+  "شیر",
+  "چک",
+  "مدل",
+  "فرم",
+  "فلش",
+  "کش",
+  "رم",
+  "سیل",
+  "شور",
+  "دیوار",
+  "بله",
+  "ویزا",
+  "ورد",
+  "زوم",
+  "لول",
+  "فن",
+  "ریل",
+  "گول",
+  "کول",
+  "جیم",
+  "میم",
+  "لگ",
+  "دیت",
+  "سینگل"
+ ],
+ "entries": [
+  {
+   "en": "pull request",
+   "fa": [
+    "پول ریکوئست",
+    "پول ریکویست",
+    "پول رکوئست",
+    "پول‌ریکوئست",
+    "پول ریکوست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "merge request",
+   "fa": [
+    "مرج ریکوئست",
+    "مرج ریکویست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "review",
+   "fa": [
+    "ریویو",
+    "ری‌ویو",
+    "رویو",
+    "ریوییو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "code review",
+   "fa": [
+    "کد ریویو",
+    "کدریویو",
+    "کد رویو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "commit",
+   "fa": [
+    "کامیت",
+    "کمیت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "push",
+   "fa": [
+    "پوش",
+    "پووش"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "merge",
+   "fa": [
+    "مرج",
+    "مِرج"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "branch",
+   "fa": [
+    "برنچ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "repository",
+   "fa": [
+    "ریپازیتوری",
+    "ریپوزیتوری"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "repo",
+   "fa": [
+    "ریپو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "GitHub",
+   "fa": [
+    "گیت هاب",
+    "گیتهاب",
+    "گیت‌هاب"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "GitLab",
+   "fa": [
+    "گیت لب",
+    "گیتلب",
+    "گیت‌لب"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "deploy",
+   "fa": [
+    "دیپلوی",
+    "دپلوی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "deployment",
+   "fa": [
+    "دیپلویمنت",
+    "دیپلوی منت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "release",
+   "fa": [
+    "ریلیز"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "build",
+   "fa": [
+    "بیلد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "debug",
+   "fa": [
+    "دیباگ",
+    "دی‌باگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "bug",
+   "fa": [
+    "باگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "fix",
+   "fa": [
+    "فیکس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "hotfix",
+   "fa": [
+    "هات فیکس",
+    "هات‌فیکس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "feature",
+   "fa": [
+    "فیچر",
+    "فیچِر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "issue",
+   "fa": [
+    "ایشو",
+    "ایشیو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "ticket",
+   "fa": [
+    "تیکت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "sprint",
+   "fa": [
+    "اسپرینت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "backlog",
+   "fa": [
+    "بک لاگ",
+    "بکلاگ",
+    "بک‌لاگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "standup",
+   "fa": [
+    "استندآپ",
+    "استند آپ",
+    "استنداپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "scrum",
+   "fa": [
+    "اسکرام"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "agile",
+   "fa": [
+    "اجایل",
+    "اجیل"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Jira",
+   "fa": [
+    "جیرا"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Confluence",
+   "fa": [
+    "کانفلوئنس",
+    "کانفلوانس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "backend",
+   "fa": [
+    "بک اند",
+    "بکند",
+    "بک‌اند"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "frontend",
+   "fa": [
+    "فرانت اند",
+    "فرانتند",
+    "فرانت‌اند"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "full stack",
+   "fa": [
+    "فول استک",
+    "فول‌استک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "API",
+   "fa": [
+    "ای پی آی",
+    "ای‌پی‌آی",
+    "اِی پی آی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "endpoint",
+   "fa": [
+    "اندپوینت",
+    "اند پوینت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "request",
+   "fa": [
+    "ریکوئست",
+    "ریکویست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "response",
+   "fa": [
+    "ریسپانس",
+    "رسپانس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "server",
+   "fa": [
+    "سرور"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "client",
+   "fa": [
+    "کلاینت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "database",
+   "fa": [
+    "دیتابیس",
+    "دیتا بیس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "query",
+   "fa": [
+    "کوئری",
+    "کوئِری"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "caching",
+   "fa": [
+    "کشینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "cloud",
+   "fa": [
+    "کلاد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "container",
+   "fa": [
+    "کانتینر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Docker",
+   "fa": [
+    "داکر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Kubernetes",
+   "fa": [
+    "کوبرنتیز",
+    "کوبرنیتیز",
+    "کیوبرنتیز"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "cluster",
+   "fa": [
+    "کلاستر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "pipeline",
+   "fa": [
+    "پایپ لاین",
+    "پایپلاین",
+    "پایپ‌لاین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "CI/CD",
+   "fa": [
+    "سی آی سی دی",
+    "سی‌آی‌سی‌دی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "framework",
+   "fa": [
+    "فریمورک",
+    "فریم ورک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "library",
+   "fa": [
+    "لایبرری",
+    "لایبراری"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "package",
+   "fa": [
+    "پکیج"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "dependency",
+   "fa": [
+    "دیپندنسی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "version",
+   "fa": [
+    "ورژن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "update",
+   "fa": [
+    "آپدیت",
+    "اپدیت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "upgrade",
+   "fa": [
+    "آپگرید",
+    "آپ‌گرید",
+    "اپگرید"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "install",
+   "fa": [
+    "اینستال"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "config",
+   "fa": [
+    "کانفیگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "configuration",
+   "fa": [
+    "کانفیگوریشن",
+    "کانفیگیوریشن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "setting",
+   "fa": [
+    "ستینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "settings",
+   "fa": [
+    "ستینگز",
+    "ستینگ‌ها"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "log",
+   "fa": [
+    "لاگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "login",
+   "fa": [
+    "لاگین",
+    "لاگ این"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "logout",
+   "fa": [
+    "لاگ اوت",
+    "لاگ‌اوت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "password",
+   "fa": [
+    "پسورد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "username",
+   "fa": [
+    "یوزرنیم",
+    "یوزر نیم"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "user",
+   "fa": [
+    "یوزر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "admin",
+   "fa": [
+    "ادمین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "dashboard",
+   "fa": [
+    "داشبورد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "panel",
+   "fa": [
+    "پنل"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "interface",
+   "fa": [
+    "اینترفیس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "UI",
+   "fa": [
+    "یو آی",
+    "یوآی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "UX",
+   "fa": [
+    "یو ایکس",
+    "یوایکس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "design",
+   "fa": [
+    "دیزاین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "designer",
+   "fa": [
+    "دیزاینر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "developer",
+   "fa": [
+    "دولوپر",
+    "دِوِلوپر",
+    "دیولوپر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "development",
+   "fa": [
+    "دولوپمنت",
+    "دیولوپمنت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "programmer",
+   "fa": [
+    "پروگرمر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "software",
+   "fa": [
+    "سافت ور",
+    "سافتور",
+    "سافت‌ور"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "hardware",
+   "fa": [
+    "هارد ور",
+    "هاردور",
+    "هارد‌ور"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "laptop",
+   "fa": [
+    "لپ تاپ",
+    "لپتاپ",
+    "لپ‌تاپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "tablet",
+   "fa": [
+    "تبلت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "monitor",
+   "fa": [
+    "مانیتور"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "keyboard",
+   "fa": [
+    "کیبورد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "headphone",
+   "fa": [
+    "هدفون"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "headset",
+   "fa": [
+    "هدست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "charger",
+   "fa": [
+    "شارژر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Wi-Fi",
+   "fa": [
+    "وای فای",
+    "وایفای",
+    "وای‌فای"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Bluetooth",
+   "fa": [
+    "بلوتوث",
+    "بلوتوس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "router",
+   "fa": [
+    "روتر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "modem",
+   "fa": [
+    "مودم"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "network",
+   "fa": [
+    "نتورک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "VPN",
+   "fa": [
+    "وی پی ان",
+    "وی‌پی‌ان"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "proxy",
+   "fa": [
+    "پروکسی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "browser",
+   "fa": [
+    "براوزر",
+    "بروزر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "download",
+   "fa": [
+    "دانلود"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "upload",
+   "fa": [
+    "آپلود",
+    "اپلود"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "online",
+   "fa": [
+    "آنلاین",
+    "انلاین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "offline",
+   "fa": [
+    "آفلاین",
+    "افلاین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "app",
+   "fa": [
+    "اپ",
+    "اَپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "application",
+   "fa": [
+    "اپلیکیشن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "notification",
+   "fa": [
+    "نوتیفیکیشن",
+    "نوتیف"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "widget",
+   "fa": [
+    "ویجت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "screenshot",
+   "fa": [
+    "اسکرین شات",
+    "اسکرینشات",
+    "اسکرین‌شات"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "screen",
+   "fa": [
+    "اسکرین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "backup",
+   "fa": [
+    "بک آپ",
+    "بکاپ",
+    "بک‌آپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "storage",
+   "fa": [
+    "استوریج"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "hard disk",
+   "fa": [
+    "هارد دیسک",
+    "هارددیسک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "SSD",
+   "fa": [
+    "اس اس دی",
+    "اس‌اس‌دی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "CPU",
+   "fa": [
+    "سی پی یو",
+    "سی‌پی‌یو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "GPU",
+   "fa": [
+    "جی پی یو",
+    "جی‌پی‌یو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Python",
+   "fa": [
+    "پایتون"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "JavaScript",
+   "fa": [
+    "جاوا اسکریپت",
+    "جاوااسکریپت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "TypeScript",
+   "fa": [
+    "تایپ اسکریپت",
+    "تایپسکریپت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Java",
+   "fa": [
+    "جاوا"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Kotlin",
+   "fa": [
+    "کاتلین",
+    "کوتلین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Swift",
+   "fa": [
+    "سوئیفت",
+    "سویفت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "React",
+   "fa": [
+    "ری اکت",
+    "ریاکت",
+    "ری‌اکت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Node.js",
+   "fa": [
+    "نود جی اس",
+    "نود جی‌اس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Django",
+   "fa": [
+    "جنگو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Flutter",
+   "fa": [
+    "فلاتر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Android",
+   "fa": [
+    "اندروید",
+    "اندرووید"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "iOS",
+   "fa": [
+    "آی او اس",
+    "آی‌او‌اس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Linux",
+   "fa": [
+    "لینوکس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Windows",
+   "fa": [
+    "ویندوز"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "macOS",
+   "fa": [
+    "مک او اس",
+    "مک‌او‌اس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "terminal",
+   "fa": [
+    "ترمینال"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "script",
+   "fa": [
+    "اسکریپت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "function",
+   "fa": [
+    "فانکشن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "object",
+   "fa": [
+    "آبجکت",
+    "ابجکت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "variable",
+   "fa": [
+    "وریبل",
+    "ورییبل"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "string",
+   "fa": [
+    "استرینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "loop",
+   "fa": [
+    "لوپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "refactor",
+   "fa": [
+    "ریفکتور",
+    "ری‌فکتور"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "unit test",
+   "fa": [
+    "یونیت تست",
+    "یونیت‌تست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "test case",
+   "fa": [
+    "تست کیس",
+    "تست‌کیس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "QA",
+   "fa": [
+    "کیو ای",
+    "کیو‌ای"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "production",
+   "fa": [
+    "پروداکشن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "staging",
+   "fa": [
+    "استیجینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "environment",
+   "fa": [
+    "انوایرونمنت",
+    "اینوایرونمنت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "machine learning",
+   "fa": [
+    "ماشین لرنینگ",
+    "ماشین‌لرنینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "deep learning",
+   "fa": [
+    "دیپ لرنینگ",
+    "دیپ‌لرنینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "AI",
+   "fa": [
+    "ای آی",
+    "ای‌آی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "prompt",
+   "fa": [
+    "پرامپت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "chatbot",
+   "fa": [
+    "چت بات",
+    "چتبات",
+    "چت‌بات"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "dataset",
+   "fa": [
+    "دیتاست",
+    "دیتا ست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "data",
+   "fa": [
+    "دیتا"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "big data",
+   "fa": [
+    "بیگ دیتا"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "analytics",
+   "fa": [
+    "آنالیتیکس",
+    "انالیتیکس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "open source",
+   "fa": [
+    "اوپن سورس",
+    "اپن سورس",
+    "اوپن‌سورس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "source code",
+   "fa": [
+    "سورس کد",
+    "سورس‌کد"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "cybersecurity",
+   "fa": [
+    "سایبرسکیوریتی",
+    "سایبر سکیوریتی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "security",
+   "fa": [
+    "سکیوریتی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "firewall",
+   "fa": [
+    "فایروال"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "hack",
+   "fa": [
+    "هک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "hacker",
+   "fa": [
+    "هکر"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "token",
+   "fa": [
+    "توکن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "blockchain",
+   "fa": [
+    "بلاک چین",
+    "بلاکچین",
+    "بلاک‌چین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "crypto",
+   "fa": [
+    "کریپتو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Bitcoin",
+   "fa": [
+    "بیت کوین",
+    "بیتکوین",
+    "بیت‌کوین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "wallet",
+   "fa": [
+    "والت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "startup",
+   "fa": [
+    "استارتاپ",
+    "استارت آپ",
+    "استارت‌آپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "microservice",
+   "fa": [
+    "میکروسرویس",
+    "مایکروسرویس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "plugin",
+   "fa": [
+    "پلاگین"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "extension",
+   "fa": [
+    "اکستنشن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "template",
+   "fa": [
+    "تمپلیت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "layout",
+   "fa": [
+    "لی‌اوت",
+    "لی اوت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "responsive",
+   "fa": [
+    "ریسپانسیو"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "font",
+   "fa": [
+    "فونت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "icon",
+   "fa": [
+    "آیکون",
+    "آیکن"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "mockup",
+   "fa": [
+    "ماکاپ",
+    "ماک آپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "prototype",
+   "fa": [
+    "پروتوتایپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "wireframe",
+   "fa": [
+    "وایرفریم"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Figma",
+   "fa": [
+    "فیگما"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Photoshop",
+   "fa": [
+    "فتوشاپ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "Excel",
+   "fa": [
+    "اکسل"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "PowerPoint",
+   "fa": [
+    "پاورپوینت",
+    "پاور پوینت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "PDF",
+   "fa": [
+    "پی دی اف",
+    "پی‌دی‌اف"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "spreadsheet",
+   "fa": [
+    "اسپردشیت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "reset",
+   "fa": [
+    "ریست"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "restart",
+   "fa": [
+    "ریستارت"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "crash",
+   "fa": [
+    "کرش"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "lag",
+   "fa": [
+    "لگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "ping",
+   "fa": [
+    "پینگ"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "bandwidth",
+   "fa": [
+    "بندویدث"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "latency",
+   "fa": [
+    "لیتنسی"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "performance",
+   "fa": [
+    "پرفورمنس",
+    "پرفرمنس"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "scalable",
+   "fa": [
+    "اسکیلبل"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "feedback",
+   "fa": [
+    "فیدبک",
+    "فید بک"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "bot",
+   "fa": [
+    "بات"
+   ],
+   "cat": "tech"
+  },
+  {
+   "en": "meeting",
+   "fa": [
+    "میتینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "deadline",
+   "fa": [
+    "ددلاین",
+    "دِدلاین",
+    "دد لاین"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "task",
+   "fa": [
+    "تسک"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "project",
+   "fa": [
+    "پراجکت",
+    "پروجکت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "project manager",
+   "fa": [
+    "پراجکت منیجر",
+    "پروجکت منیجر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "manager",
+   "fa": [
+    "منیجر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "team lead",
+   "fa": [
+    "تیم لید",
+    "تیم‌لید"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "lead",
+   "fa": [
+    "لید"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "CEO",
+   "fa": [
+    "سی ای او",
+    "سی‌ای‌او"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "CTO",
+   "fa": [
+    "سی تی او",
+    "سی‌تی‌او"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "HR",
+   "fa": [
+    "اچ آر",
+    "اچ‌آر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "product manager",
+   "fa": [
+    "پروداکت منیجر",
+    "پروداکت‌منیجر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "product",
+   "fa": [
+    "پروداکت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "roadmap",
+   "fa": [
+    "رودمپ",
+    "رود مپ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "plan",
+   "fa": [
+    "پلن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "schedule",
+   "fa": [
+    "اسکجول",
+    "اسکچول"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "call",
+   "fa": [
+    "کال"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "video call",
+   "fa": [
+    "ویدیو کال",
+    "ویدئو کال"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "conference call",
+   "fa": [
+    "کنفرانس کال"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "presentation",
+   "fa": [
+    "پرزنتیشن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "present",
+   "fa": [
+    "پرزنت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "slide",
+   "fa": [
+    "اسلاید"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "report",
+   "fa": [
+    "ریپورت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "update meeting",
+   "fa": [
+    "آپدیت میتینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "one on one",
+   "fa": [
+    "وان آن وان",
+    "وان‌آن‌وان"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "follow up",
+   "fa": [
+    "فالوآپ",
+    "فالو آپ",
+    "فالوپ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "double check",
+   "fa": [
+    "دابل چک",
+    "دابل‌چک"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "confirm",
+   "fa": [
+    "کانفرم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "cancel",
+   "fa": [
+    "کنسل"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "reschedule",
+   "fa": [
+    "ری‌اسکجول",
+    "ری اسکجول"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "approve",
+   "fa": [
+    "اپروو",
+    "اپروف"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "approval",
+   "fa": [
+    "اپروال"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "brainstorm",
+   "fa": [
+    "برین استورم",
+    "برینستورم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "workshop",
+   "fa": [
+    "ورکشاپ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "webinar",
+   "fa": [
+    "وبینار"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "interview",
+   "fa": [
+    "اینترویو",
+    "اینتروییو"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "resume",
+   "fa": [
+    "رزومه کاری"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "CV",
+   "fa": [
+    "سی وی",
+    "سی‌وی"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "LinkedIn",
+   "fa": [
+    "لینکدین",
+    "لینکداین"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "job offer",
+   "fa": [
+    "جاب آفر",
+    "جاب افر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "offer",
+   "fa": [
+    "آفر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "salary",
+   "fa": [
+    "سلری"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "bonus",
+   "fa": [
+    "بونوس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "remote",
+   "fa": [
+    "ریموت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "hybrid",
+   "fa": [
+    "هیبرید"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "freelance",
+   "fa": [
+    "فریلنس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "freelancer",
+   "fa": [
+    "فریلنسر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "client meeting",
+   "fa": [
+    "کلاینت میتینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "customer",
+   "fa": [
+    "کاستومر",
+    "کاستمر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "support",
+   "fa": [
+    "ساپورت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "marketing",
+   "fa": [
+    "مارکتینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "digital marketing",
+   "fa": [
+    "دیجیتال مارکتینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "SEO",
+   "fa": [
+    "سئو"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "content",
+   "fa": [
+    "کانتنت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "content creator",
+   "fa": [
+    "کانتنت کریتور",
+    "کانتنت کریئیتور"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "campaign",
+   "fa": [
+    "کمپین"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "brand",
+   "fa": [
+    "برند"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "branding",
+   "fa": [
+    "برندینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "sales",
+   "fa": [
+    "سیلز"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "target",
+   "fa": [
+    "تارگت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "KPI",
+   "fa": [
+    "کی پی آی",
+    "کی‌پی‌آی"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "OKR",
+   "fa": [
+    "او کی آر",
+    "اوکی‌آر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "budget",
+   "fa": [
+    "باجت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "invoice",
+   "fa": [
+    "اینویس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "contract",
+   "fa": [
+    "کانترکت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "deal",
+   "fa": [
+    "دیل"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "partner",
+   "fa": [
+    "پارتنر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "stakeholder",
+   "fa": [
+    "استیک هولدر",
+    "استیکهولدر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "investor",
+   "fa": [
+    "اینوستور"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "pitch deck",
+   "fa": [
+    "پیچ دک",
+    "پیچ‌دک"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "business",
+   "fa": [
+    "بیزینس",
+    "بیزنس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "business plan",
+   "fa": [
+    "بیزینس پلن",
+    "بیزنس پلن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "startup founder",
+   "fa": [
+    "استارتاپ فاندر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "founder",
+   "fa": [
+    "فاندر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "co-founder",
+   "fa": [
+    "کوفاندر",
+    "کو فاندر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "intern",
+   "fa": [
+    "اینترن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "internship",
+   "fa": [
+    "اینترنشیپ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "senior",
+   "fa": [
+    "سینیور",
+    "سنیور"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "junior",
+   "fa": [
+    "جونیور",
+    "جونیر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "mid-level",
+   "fa": [
+    "مید لول"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "skill",
+   "fa": [
+    "اسکیل"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "soft skill",
+   "fa": [
+    "سافت اسکیل"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "networking",
+   "fa": [
+    "نتورکینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "office",
+   "fa": [
+    "آفیس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "workspace",
+   "fa": [
+    "ورک اسپیس",
+    "ورک‌اسپیس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "coworking",
+   "fa": [
+    "کوورکینگ",
+    "کو ورکینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "overtime",
+   "fa": [
+    "اورتایم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "full time",
+   "fa": [
+    "فول تایم",
+    "فول‌تایم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "part time",
+   "fa": [
+    "پارت تایم",
+    "پارت‌تایم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "onboarding",
+   "fa": [
+    "آنبوردینگ",
+    "انبوردینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "training",
+   "fa": [
+    "ترینینگ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "mentor",
+   "fa": [
+    "منتور"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "performance review",
+   "fa": [
+    "پرفورمنس ریویو"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "promotion",
+   "fa": [
+    "پروموشن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "resignation",
+   "fa": [
+    "رزیگنیشن"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "email",
+   "fa": [
+    "ایمیل"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "inbox",
+   "fa": [
+    "اینباکس"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "spam",
+   "fa": [
+    "اسپم"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "attachment",
+   "fa": [
+    "اتچمنت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "forward",
+   "fa": [
+    "فوروارد"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "reply",
+   "fa": [
+    "ریپلای"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "CC",
+   "fa": [
+    "سی سی",
+    "سی‌سی"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "calendar",
+   "fa": [
+    "کلندر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "reminder",
+   "fa": [
+    "ریمایندر"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "note",
+   "fa": [
+    "نوت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "to-do list",
+   "fa": [
+    "تودو لیست",
+    "تو دو لیست"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "checklist",
+   "fa": [
+    "چک لیست",
+    "چک‌لیست"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "priority",
+   "fa": [
+    "پرایوریتی"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "urgent",
+   "fa": [
+    "ارجنت"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "ASAP",
+   "fa": [
+    "ای‌سپ",
+    "اِی سپ"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "OK",
+   "fa": [
+    "اوکی",
+    "اوکِی"
+   ],
+   "cat": "work"
+  },
+  {
+   "en": "real life",
+   "fa": [
+    "ریل لایف"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "like",
+   "fa": [
+    "لایک"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "comment",
+   "fa": [
+    "کامنت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "follow",
+   "fa": [
+    "فالو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "follower",
+   "fa": [
+    "فالوور",
+    "فالوئر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "unfollow",
+   "fa": [
+    "آنفالو",
+    "انفالو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "story",
+   "fa": [
+    "استوری"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "reel",
+   "fa": [
+    "ریلز"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "live",
+   "fa": [
+    "لایو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "hashtag",
+   "fa": [
+    "هشتگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "tag",
+   "fa": [
+    "تگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "mention",
+   "fa": [
+    "منشن"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "DM",
+   "fa": [
+    "دی ام"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "direct",
+   "fa": [
+    "دایرکت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "profile",
+   "fa": [
+    "پروفایل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "bio",
+   "fa": [
+    "بایو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "selfie",
+   "fa": [
+    "سلفی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "emoji",
+   "fa": [
+    "ایموجی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "sticker",
+   "fa": [
+    "استیکر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "meme",
+   "fa": [
+    "میم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "vlog",
+   "fa": [
+    "ولاگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "vlogger",
+   "fa": [
+    "ولاگر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "blogger",
+   "fa": [
+    "بلاگر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "influencer",
+   "fa": [
+    "اینفلوئنسر",
+    "اینفلوانسر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "podcast",
+   "fa": [
+    "پادکست"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "channel",
+   "fa": [
+    "چنل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "group",
+   "fa": [
+    "گروپ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "subscribe",
+   "fa": [
+    "سابسکرایب"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "subscriber",
+   "fa": [
+    "سابسکرایبر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "view",
+   "fa": [
+    "ویو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "trend",
+   "fa": [
+    "ترند"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "viral",
+   "fa": [
+    "وایرال"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "fan page",
+   "fa": [
+    "فن پیج",
+    "فن‌پیج"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "online shop",
+   "fa": [
+    "آنلاین شاپ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "cool",
+   "fa": [
+    "کول"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "nice",
+   "fa": [
+    "نایس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "thanks",
+   "fa": [
+    "تنکس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "thank you",
+   "fa": [
+    "تنک یو",
+    "تنکیو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "please",
+   "fa": [
+    "پلیز"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "bye bye",
+   "fa": [
+    "بای بای"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "birthday",
+   "fa": [
+    "برثدی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "weekend",
+   "fa": [
+    "ویکند",
+    "ویک‌اند"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "chill",
+   "fa": [
+    "چیل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "vibe",
+   "fa": [
+    "وایب"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "crush",
+   "fa": [
+    "کراش"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "date",
+   "fa": [
+    "دیت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "single",
+   "fa": [
+    "سینگل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "friend zone",
+   "fa": [
+    "فرندزون",
+    "فرند زون"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "cringe",
+   "fa": [
+    "کرینج"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "random",
+   "fa": [
+    "رندوم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "spoiler",
+   "fa": [
+    "اسپویلر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "season",
+   "fa": [
+    "سیزن"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "episode",
+   "fa": [
+    "اپیزود"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "playlist",
+   "fa": [
+    "پلی لیست",
+    "پلی‌لیست"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "gamer",
+   "fa": [
+    "گیمر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "game",
+   "fa": [
+    "گیم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "gameplay",
+   "fa": [
+    "گیم پلی",
+    "گیم‌پلی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "level",
+   "fa": [
+    "لول"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "skin",
+   "fa": [
+    "اسکین"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "online game",
+   "fa": [
+    "آنلاین گیم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "streamer",
+   "fa": [
+    "استریمر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "stream",
+   "fa": [
+    "استریم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "workout",
+   "fa": [
+    "ورک اوت",
+    "ورک‌اوت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "gym",
+   "fa": [
+    "جیم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "fitness",
+   "fa": [
+    "فیتنس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "diet",
+   "fa": [
+    "دایت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "vegan",
+   "fa": [
+    "وگان"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "brunch",
+   "fa": [
+    "برانچ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "coffee shop",
+   "fa": [
+    "کافی شاپ",
+    "کافی‌شاپ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "take away",
+   "fa": [
+    "تیک اوی",
+    "تیک‌اوی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "delivery",
+   "fa": [
+    "دلیوری"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "booking",
+   "fa": [
+    "بوکینگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "check-in",
+   "fa": [
+    "چک این",
+    "چک‌این"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "check-out",
+   "fa": [
+    "چک اوت",
+    "چک‌اوت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "online shopping",
+   "fa": [
+    "آنلاین شاپینگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "shopping",
+   "fa": [
+    "شاپینگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "discount code",
+   "fa": [
+    "دیسکانت کد"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "discount",
+   "fa": [
+    "دیسکانت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "cashback",
+   "fa": [
+    "کش بک",
+    "کشبک"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "voucher",
+   "fa": [
+    "واچر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "gift card",
+   "fa": [
+    "گیفت کارت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "fashion",
+   "fa": [
+    "فشن"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "style",
+   "fa": [
+    "استایل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "outfit",
+   "fa": [
+    "اوت فیت",
+    "اوتفیت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "makeup",
+   "fa": [
+    "میکاپ",
+    "میک آپ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "skincare",
+   "fa": [
+    "اسکین کر",
+    "اسکینکر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "lifestyle",
+   "fa": [
+    "لایف استایل",
+    "لایف‌استایل"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "mood",
+   "fa": [
+    "مود"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "stress",
+   "fa": [
+    "استرس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "deadline stress",
+   "fa": [
+    "ددلاین استرس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "burnout",
+   "fa": [
+    "برن اوت",
+    "برنات"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "motivation",
+   "fa": [
+    "موتیویشن"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "goal",
+   "fa": [
+    "گول"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "challenge",
+   "fa": [
+    "چلنج"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "experience",
+   "fa": [
+    "اکسپریینس",
+    "اکسپرینس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "topic",
+   "fa": [
+    "تاپیک"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "point",
+   "fa": [
+    "پوینت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "fake",
+   "fa": [
+    "فیک"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "vs",
+   "fa": [
+    "ورسس"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "happy birthday",
+   "fa": [
+    "هپی برثدی",
+    "هپی برث‌دی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "good luck",
+   "fa": [
+    "گود لاک",
+    "گودلاک"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "good night",
+   "fa": [
+    "گود نایت",
+    "گودنایت"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "good morning",
+   "fa": [
+    "گود مورنینگ"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "miss you",
+   "fa": [
+    "میس یو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "love you",
+   "fa": [
+    "لاو یو"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "by the way",
+   "fa": [
+    "بای د وی",
+    "بای‌دِوی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "anyway",
+   "fa": [
+    "اِنی‌وی",
+    "انی وی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "actually",
+   "fa": [
+    "اکچوالی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "literally",
+   "fa": [
+    "لیترالی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "basically",
+   "fa": [
+    "بیسیکالی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "exactly",
+   "fa": [
+    "اگزکتلی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "whatever",
+   "fa": [
+    "واتور",
+    "واتِوِر"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "no problem",
+   "fa": [
+    "نو پرابلم"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "OMG",
+   "fa": [
+    "او ام جی"
+   ],
+   "cat": "social"
+  },
+  {
+   "en": "Google",
+   "fa": [
+    "گوگل"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Google Meet",
+   "fa": [
+    "گوگل میت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Google Drive",
+   "fa": [
+    "گوگل درایو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Google Docs",
+   "fa": [
+    "گوگل داکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Google Sheets",
+   "fa": [
+    "گوگل شیتس",
+    "گوگل شیت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Gmail",
+   "fa": [
+    "جیمیل",
+    "جی میل"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "YouTube",
+   "fa": [
+    "یوتیوب"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Instagram",
+   "fa": [
+    "اینستاگرام"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Telegram",
+   "fa": [
+    "تلگرام"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "WhatsApp",
+   "fa": [
+    "واتساپ",
+    "واتس اپ",
+    "واتس‌اپ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Twitter",
+   "fa": [
+    "توییتر",
+    "تویتر"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Facebook",
+   "fa": [
+    "فیسبوک",
+    "فیس بوک",
+    "فیس‌بوک"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "TikTok",
+   "fa": [
+    "تیک تاک",
+    "تیکتاک",
+    "تیک‌تاک"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Snapchat",
+   "fa": [
+    "اسنپ چت",
+    "اسنپچت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Discord",
+   "fa": [
+    "دیسکورد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Slack",
+   "fa": [
+    "اسلک"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Skype",
+   "fa": [
+    "اسکایپ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Microsoft",
+   "fa": [
+    "مایکروسافت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Microsoft Teams",
+   "fa": [
+    "مایکروسافت تیمز"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Teams",
+   "fa": [
+    "تیمز"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Outlook",
+   "fa": [
+    "اوتلوک",
+    "آوتلوک"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Apple",
+   "fa": [
+    "اپل"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "iPhone",
+   "fa": [
+    "آیفون"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "iPad",
+   "fa": [
+    "آیپد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "MacBook",
+   "fa": [
+    "مک بوک",
+    "مکبوک",
+    "مک‌بوک"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "AirPods",
+   "fa": [
+    "ایرپادز",
+    "ایرپاد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Apple Watch",
+   "fa": [
+    "اپل واچ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Samsung",
+   "fa": [
+    "سامسونگ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Galaxy",
+   "fa": [
+    "گلکسی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Xiaomi",
+   "fa": [
+    "شیائومی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Huawei",
+   "fa": [
+    "هواوی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Nokia",
+   "fa": [
+    "نوکیا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Sony",
+   "fa": [
+    "سونی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "PlayStation",
+   "fa": [
+    "پلی استیشن",
+    "پلی‌استیشن"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Xbox",
+   "fa": [
+    "ایکس باکس",
+    "ایکسباکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Nintendo",
+   "fa": [
+    "نینتندو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Netflix",
+   "fa": [
+    "نتفلیکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Spotify",
+   "fa": [
+    "اسپاتیفای"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Amazon",
+   "fa": [
+    "آمازون"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "eBay",
+   "fa": [
+    "ای بی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Uber",
+   "fa": [
+    "اوبر"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Airbnb",
+   "fa": [
+    "ایربی‌ان‌بی",
+    "ایر بی ان بی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Tesla",
+   "fa": [
+    "تسلا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "OpenAI",
+   "fa": [
+    "اوپن ای آی",
+    "اوپن‌ای‌آی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "ChatGPT",
+   "fa": [
+    "چت جی پی تی",
+    "چت‌جی‌پی‌تی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "GPT",
+   "fa": [
+    "جی پی تی",
+    "جی‌پی‌تی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Gemini",
+   "fa": [
+    "جمنای"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Copilot",
+   "fa": [
+    "کوپایلت",
+    "کو پایلت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Notion",
+   "fa": [
+    "نوشن"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Trello",
+   "fa": [
+    "ترلو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Asana",
+   "fa": [
+    "آسانا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Canva",
+   "fa": [
+    "کانوا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Dropbox",
+   "fa": [
+    "دراپ باکس",
+    "دراپباکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "AWS",
+   "fa": [
+    "ای دبلیو اس",
+    "ای‌دبلیو‌اس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Azure",
+   "fa": [
+    "اژور",
+    "آژور"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Firebase",
+   "fa": [
+    "فایربیس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Stack Overflow",
+   "fa": [
+    "استک اورفلو",
+    "استک‌اورفلو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Medium",
+   "fa": [
+    "مدیوم"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Wikipedia",
+   "fa": [
+    "ویکی پدیا",
+    "ویکیپدیا",
+    "ویکی‌پدیا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Chrome",
+   "fa": [
+    "کروم"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Firefox",
+   "fa": [
+    "فایرفاکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Safari",
+   "fa": [
+    "سافاری"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Visual Studio Code",
+   "fa": [
+    "ویژوال استودیو کد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "VS Code",
+   "fa": [
+    "وی اس کد",
+    "وی‌اس‌کد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Android Studio",
+   "fa": [
+    "اندروید استودیو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Postman",
+   "fa": [
+    "پستمن"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Nike",
+   "fa": [
+    "نایکی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Adidas",
+   "fa": [
+    "آدیداس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Zara",
+   "fa": [
+    "زارا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Starbucks",
+   "fa": [
+    "استارباکس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "McDonald's",
+   "fa": [
+    "مک دونالد",
+    "مکدونالد"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Coca-Cola",
+   "fa": [
+    "کوکاکولا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "PayPal",
+   "fa": [
+    "پی پال",
+    "پی‌پال"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Mastercard",
+   "fa": [
+    "مسترکارت",
+    "مستر کارت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Binance",
+   "fa": [
+    "بایننس"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Digikala",
+   "fa": [
+    "دیجی کالا",
+    "دیجیکالا",
+    "دیجی‌کالا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Snapp",
+   "fa": [
+    "اسنپ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Tapsi",
+   "fa": [
+    "تپسی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Aparat",
+   "fa": [
+    "آپارات"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Rubika",
+   "fa": [
+    "روبیکا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Eitaa",
+   "fa": [
+    "ایتا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Reddit",
+   "fa": [
+    "ردیت"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Pinterest",
+   "fa": [
+    "پینترست"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Twitch",
+   "fa": [
+    "توییچ"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Steam",
+   "fa": [
+    "استیم"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Duolingo",
+   "fa": [
+    "دولینگو"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Coursera",
+   "fa": [
+    "کورسرا"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "Udemy",
+   "fa": [
+    "یودمی"
+   ],
+   "cat": "brands"
+  },
+  {
+   "en": "online meeting",
+   "fa": [
+    "آنلاین میتینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "deadline extension",
+   "fa": [
+    "ددلاین اکستنشن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "weekend plan",
+   "fa": [
+    "ویکند پلن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "time management",
+   "fa": [
+    "تایم منیجمنت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "management",
+   "fa": [
+    "منیجمنت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "leadership",
+   "fa": [
+    "لیدرشیپ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "teamwork",
+   "fa": [
+    "تیم ورک",
+    "تیم‌ورک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "multitasking",
+   "fa": [
+    "مولتی تسکینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "productivity",
+   "fa": [
+    "پروداکتیویتی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "focus",
+   "fa": [
+    "فوکوس"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "break",
+   "fa": [
+    "بریک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "lunch break",
+   "fa": [
+    "لانچ بریک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "coffee break",
+   "fa": [
+    "کافی بریک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "ok google",
+   "fa": [
+    "اوکی گوگل"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "smart watch",
+   "fa": [
+    "اسمارت واچ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "smartphone",
+   "fa": [
+    "اسمارت فون",
+    "اسمارتفون"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "power bank",
+   "fa": [
+    "پاور بانک",
+    "پاوربانک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "USB",
+   "fa": [
+    "یو اس بی",
+    "یو‌اس‌بی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "Type-C",
+   "fa": [
+    "تایپ سی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "HDMI",
+   "fa": [
+    "اچ دی ام آی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "flash drive",
+   "fa": [
+    "فلش درایو"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "QR code",
+   "fa": [
+    "کیو آر کد",
+    "کیوآر کد"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "URL",
+   "fa": [
+    "یو آر ال",
+    "یو‌آر‌ال"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "domain",
+   "fa": [
+    "دامین"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "hosting",
+   "fa": [
+    "هاستینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "host",
+   "fa": [
+    "هاست"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "website",
+   "fa": [
+    "وبسایت",
+    "وب سایت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "web",
+   "fa": [
+    "وب"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "blog",
+   "fa": [
+    "بلاگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "landing page",
+   "fa": [
+    "لندینگ پیج",
+    "لندینگ‌پیج"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "homepage",
+   "fa": [
+    "هوم پیج",
+    "هوم‌پیج"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "order",
+   "fa": [
+    "اوردر"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "tracking",
+   "fa": [
+    "ترکینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "tracking code",
+   "fa": [
+    "ترکینگ کد"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "shipping",
+   "fa": [
+    "شیپینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "refund",
+   "fa": [
+    "ریفاند"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "subscription",
+   "fa": [
+    "سابسکریپشن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "premium",
+   "fa": [
+    "پریمیوم"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "free trial",
+   "fa": [
+    "فری تریال"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "account",
+   "fa": [
+    "اکانت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "sign up",
+   "fa": [
+    "ساین آپ",
+    "ساینآپ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "sign in",
+   "fa": [
+    "ساین این"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "verify",
+   "fa": [
+    "وریفای"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "verification code",
+   "fa": [
+    "وریفیکیشن کد"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "two-factor",
+   "fa": [
+    "تو فکتور"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "privacy",
+   "fa": [
+    "پرایوسی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "policy",
+   "fa": [
+    "پالیسی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "terms",
+   "fa": [
+    "ترمز اند کاندیشنز"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "feedback form",
+   "fa": [
+    "فیدبک فرم"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "survey",
+   "fa": [
+    "سروی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "deadline day",
+   "fa": [
+    "ددلاین دی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "event",
+   "fa": [
+    "ایونت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "ticket booking",
+   "fa": [
+    "تیکت بوکینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "visa appointment",
+   "fa": [
+    "ویزا اپوینتمنت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "appointment",
+   "fa": [
+    "اپوینتمنت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "apply",
+   "fa": [
+    "اپلای"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "application form",
+   "fa": [
+    "اپلیکیشن فرم"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "admission",
+   "fa": [
+    "ادمیشن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "fund",
+   "fa": [
+    "فاند"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "funding",
+   "fa": [
+    "فاندینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "scholarship",
+   "fa": [
+    "اسکالرشیپ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "supervisor",
+   "fa": [
+    "سوپروایزر"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "professor",
+   "fa": [
+    "پروفسور"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "paper",
+   "fa": [
+    "پیپر"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "PhD",
+   "fa": [
+    "پی اچ دی",
+    "پی‌اچ‌دی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "master's",
+   "fa": [
+    "مستر"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "bachelor's",
+   "fa": [
+    "بچلر"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "IELTS",
+   "fa": [
+    "آیلتس"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "TOEFL",
+   "fa": [
+    "تافل"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "GRE",
+   "fa": [
+    "جی آر ای"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "GPA",
+   "fa": [
+    "جی پی ای"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "deadline submission",
+   "fa": [
+    "ددلاین سابمیشن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "submission",
+   "fa": [
+    "سابمیشن"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "submit",
+   "fa": [
+    "سابمیت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "journal",
+   "fa": [
+    "ژورنال"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "abstract",
+   "fa": [
+    "ابسترکت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "overview",
+   "fa": [
+    "اوورویو"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "summary",
+   "fa": [
+    "سامری"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "brief",
+   "fa": [
+    "بریف"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "case study",
+   "fa": [
+    "کیس استادی"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "research",
+   "fa": [
+    "ریسرچ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "insight",
+   "fa": [
+    "اینسایت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "benchmark",
+   "fa": [
+    "بنچمارک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "dashboard report",
+   "fa": [
+    "داشبورد ریپورت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "chart",
+   "fa": [
+    "چارت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "graph",
+   "fa": [
+    "گراف"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "metric",
+   "fa": [
+    "متریک"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "growth",
+   "fa": [
+    "گروث"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "revenue",
+   "fa": [
+    "رونیو"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "profit",
+   "fa": [
+    "پرافیت"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "cost",
+   "fa": [
+    "کاست"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "pricing",
+   "fa": [
+    "پرایسینگ"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "price",
+   "fa": [
+    "پرایس"
+   ],
+   "cat": "misc"
+  },
+  {
+   "en": "plan premium",
+   "fa": [
+    "پلن پریمیوم"
+   ],
+   "cat": "misc"
+  }
+ ]
+}
