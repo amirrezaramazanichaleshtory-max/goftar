@@ -10,11 +10,20 @@ mkdir -p "$OUT"
 fail=0
 step() { echo "== $*"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; }
+# The bubble is an accessibility overlay, which uiautomator dump does not list; find it from the window list and
+# from Goftar's own log line "[bubble] shown at X,Y size=Ndp".
 bubble_bounds() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  adb shell cat /sdcard/ui.xml > "$OUT/ui-$1.xml" 2>/dev/null
-  # The bubble is an accessibility overlay; uiautomator sees it through its content description.
-  grep -o 'content-desc="[^"]*گفتار[^"]*"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' "$OUT/ui-$1.xml" | grep -o 'bounds="[^"]*"' | head -1
+  adb shell dumpsys window windows > "$OUT/windows-$1.txt" 2>/dev/null
+  if ! grep -q "app.goftar" "$OUT/windows-$1.txt"; then return; fi
+  local line; line=$(adb logcat -d -s GoftarDiag:D | grep "\[bubble\] shown at" | tail -1)
+  [ -z "$line" ] && return
+  local x y dp dens px
+  x=$(echo "$line" | sed -E 's/.*shown at ([0-9-]+),([0-9-]+) size=([0-9]+)dp.*/\1/')
+  y=$(echo "$line" | sed -E 's/.*shown at ([0-9-]+),([0-9-]+) size=([0-9]+)dp.*/\2/')
+  dp=$(echo "$line" | sed -E 's/.*size=([0-9]+)dp.*/\1/')
+  dens=$(adb shell wm density | grep -o '[0-9]*' | tail -1)
+  px=$(( dp * dens / 160 ))
+  echo "bounds=\"[$x,$y][$((x+px)),$((y+px))]\""
 }
 center() { echo "$1" | sed -E 's/bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]"/\1 \2 \3 \4/' | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'; }
 
@@ -70,13 +79,13 @@ fi
 step "hide keyboard: bubble must go away"
 adb shell input keyevent KEYCODE_BACK
 sleep 3
-B2=$(bubble_bounds hidden)
-[ -n "$B2" ] && { echo "FAIL: bubble still shown without keyboard"; fail=1; }
+adb shell dumpsys window windows > "$OUT/windows-hidden.txt" 2>/dev/null
+grep -q "app.goftar" "$OUT/windows-hidden.txt" && { echo "FAIL: bubble still shown without keyboard"; fail=1; }
 
 step "ANR / crash check"
 adb logcat -d > "$OUT/logcat-full.txt"
 adb logcat -d -s GoftarDiag:D GoftarAsr:* GoftarDictation:* AndroidRuntime:E > "$OUT/logcat-goftar.txt"
-grep -E "SLOW|behind real time|RTF|failed" "$OUT/logcat-goftar.txt" || true
+echo "---- Goftar log ----"; grep -E "GoftarDiag|GoftarAsr|GoftarDictation|AndroidRuntime" "$OUT/logcat-goftar.txt" | cut -c1-220 | tail -80
 if grep -qE "ANR in $PKG|FATAL EXCEPTION.*|Process: $PKG" "$OUT/logcat-full.txt"; then
   grep -E -A20 "ANR in $PKG|FATAL EXCEPTION" "$OUT/logcat-full.txt" | head -60
   echo "FAIL: crash or ANR"; fail=1

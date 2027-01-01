@@ -156,17 +156,17 @@ class BubbleController(private val service: AccessibilityService, private val ca
         mic?.level = level
     }
 
-    /** The panel opens toward the middle of the screen. */
+    /**
+     * The panel opens toward the middle of the screen. The children are never removed or re-added (doing that from
+     * the mic's own touch handler after a drag crashed the app); the row is flipped with its layout direction instead:
+     * LTR puts the panel left of the mic, RTL puts it right of the mic. The panel's marginEnd always faces the mic.
+     */
     private fun updatePanelSide() {
         val c = root ?: return
         val p = panel ?: return
         val m = mic ?: return
-        c.removeAllViews()
-        val lpPanel = p.layoutParams as? LinearLayout.LayoutParams ?: LinearLayout.LayoutParams(-2, -2)
+        c.layoutDirection = if (anchoredToRight) View.LAYOUT_DIRECTION_LTR else View.LAYOUT_DIRECTION_RTL
         val lpMic = m.layoutParams
-        lpPanel.marginStart = if (anchoredToRight) 0 else service.dp(6f).roundToInt()
-        lpPanel.marginEnd = if (anchoredToRight) service.dp(6f).roundToInt() else 0
-        if (anchoredToRight) { c.addView(p, lpPanel); c.addView(m, lpMic) } else { c.addView(m, lpMic); c.addView(p, lpPanel) }
         val lp = params ?: return
         if (anchoredToRight && p.visibility == View.VISIBLE) {
             // Keep the mic where it was: move the window left by the panel's width.
@@ -193,7 +193,7 @@ class BubbleController(private val service: AccessibilityService, private val ca
                     sizeDp = newDp
                     val px = service.dp(newDp.toFloat()).roundToInt()
                     micView.layoutParams = micView.layoutParams.apply { width = px; height = px }
-                    try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+                    if (container.isAttachedToWindow) try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
                 }
                 return true
             }
@@ -212,8 +212,10 @@ class BubbleController(private val service: AccessibilityService, private val ca
                     val dx = e.rawX - downX; val dy = e.rawY - downY
                     if (!dragging && hypot(dx, dy) > slop) { dragging = true; main.removeCallbacks(pttRunnable); showTarget() }
                     if (dragging) {
-                        lp.x = startX + dx.roundToInt(); lp.y = startY + dy.roundToInt()
-                        try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+                        val scr = screenSize()
+                        lp.x = (startX + dx.roundToInt()).coerceIn(0, maxOf(0, scr.width() - container.width))
+                        lp.y = (startY + dy.roundToInt()).coerceIn(0, maxOf(0, scr.height() - container.height))
+                        if (container.isAttachedToWindow) try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
                         target?.active = overTarget(e.rawX, e.rawY)
                     }
                 }
@@ -223,8 +225,11 @@ class BubbleController(private val service: AccessibilityService, private val ca
                         scaling -> {}
                         dragging -> {
                             val snooze = overTarget(e.rawX, e.rawY)
-                            hideTarget()
-                            if (snooze) callbacks.onSnooze() else snapToEdge(container, lp)
+                            // Window changes are posted so they never run inside this view's own touch dispatch.
+                            main.post {
+                                hideTarget()
+                                if (snooze) callbacks.onSnooze() else if (root === container) snapToEdge(container, lp)
+                            }
                         }
                         ptt -> callbacks.onPushToTalkEnd()
                         e.actionMasked == MotionEvent.ACTION_UP -> {
@@ -243,8 +248,10 @@ class BubbleController(private val service: AccessibilityService, private val ca
         val w = container.width
         anchoredToRight = lp.x + w / 2 > screen.width() / 2
         lp.x = if (anchoredToRight) screen.width() - w - service.dp(8f).roundToInt() else service.dp(8f).roundToInt()
-        lp.y = lp.y.coerceIn(service.dp(24f).roundToInt(), screen.height() - container.height - service.dp(24f).roundToInt())
-        try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
+        val minY = service.dp(24f).roundToInt()
+        val maxY = maxOf(minY, screen.height() - container.height - service.dp(24f).roundToInt())
+        lp.y = lp.y.coerceIn(minY, maxY)
+        if (container.isAttachedToWindow) try { wm.updateViewLayout(container, lp) } catch (_: Throwable) {}
         updatePanelSide()
         callbacks.onMoved(lp.x, lp.y)
     }
