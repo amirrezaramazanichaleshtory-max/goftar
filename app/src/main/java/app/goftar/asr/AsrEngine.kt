@@ -7,7 +7,9 @@ import android.os.SystemClock
 import android.util.Log
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
+import app.goftar.diag.Diag
 
 /**
  * Owns the tinyasr models and runs EVERY engine call on one dedicated thread ("goftar-asr"), as tinyasr objects are
@@ -23,7 +25,9 @@ class AsrEngine(private val models: ModelManager) {
         fun onError(message: String)
     }
 
-    private val thread = HandlerThread("goftar-asr", Process.THREAD_PRIORITY_URGENT_AUDIO).apply { start() }
+    // Normal priority: tinyasr's worker threads inherit it, and an audio-priority compute thread starves the UI thread
+    // (the bubble froze and buttons lagged while decoding). The light audio thread keeps URGENT_AUDIO instead.
+    private val thread = HandlerThread("goftar-asr", Process.THREAD_PRIORITY_DEFAULT).apply { start() }
     private val handler = Handler(thread.looper)
 
     // Engine-thread state.
@@ -34,6 +38,10 @@ class AsrEngine(private val models: ModelManager) {
     private var listener: Listener? = null
     private val releaseRunnable = Runnable { freeModels() }
 
+    /** Audio chunks posted but not yet decoded; grows when decoding is slower than real time. */
+    private val backlog = AtomicInteger(0)
+    private var pushMsTotal = 0L
+    private var pushCount = 0
     @Volatile var threads: Int = 0; private set
     @Volatile var lastLoadMs: Long = 0; private set
     @Volatile var languages: List<String> = emptyList(); private set
@@ -80,9 +88,11 @@ class AsrEngine(private val models: ModelManager) {
             languages = TinyAsrNative.langs(h).toList()
             lastLoadMs = SystemClock.elapsedRealtime() - t0
             Log.i(TAG, "loaded ${model.id} in ${lastLoadMs}ms, threads=$threads, langs=$languages, v=${TinyAsrNative.version()}")
+            Diag.log("asr", "loaded ${model.id} in ${lastLoadMs}ms threads=$threads")
             null
         } catch (t: Throwable) {
             Log.e(TAG, "load", t)
+            Diag.log("asr", "load failed: ${t.javaClass.simpleName} ${t.message}")
             t.message ?: t.javaClass.simpleName
         }
     }
@@ -121,15 +131,22 @@ class AsrEngine(private val models: ModelManager) {
             }
             session = s
             listener = l
+            backlog.set(0); pushMsTotal = 0; pushCount = 0
+            Diag.log("asr", "session started lang=${cfg.lang}")
         }
     }
 
     /** Audio thread -> engine thread. The array is owned by the engine after this call. */
     fun push(pcm: FloatArray, n: Int) {
+        val queued = backlog.incrementAndGet()
+        if (queued == 20 || queued == 50 || queued % 100 == 0) Diag.log("asr", "decoder behind real time: $queued chunks queued")
         handler.post {
+            backlog.decrementAndGet()
             val s = session
             if (s == 0L) return@post
+            val t0 = SystemClock.elapsedRealtime()
             val json = TinyAsrNative.utf8(TinyAsrNative.sessionPush(s, pcm, n))
+            pushMsTotal += SystemClock.elapsedRealtime() - t0; pushCount++
             dispatch(json)
         }
     }
@@ -139,7 +156,10 @@ class AsrEngine(private val models: ModelManager) {
         handler.post {
             val s = session
             if (s != 0L) {
+                val t0 = SystemClock.elapsedRealtime()
                 val json = TinyAsrNative.utf8(TinyAsrNative.sessionFinish(s))
+                val audioMs = pushCount * 100L
+                Diag.log("asr", "finish ${SystemClock.elapsedRealtime() - t0}ms; decode ${pushMsTotal}ms for ~${audioMs}ms audio (RTF ${if (audioMs > 0) "%.2f".format(pushMsTotal.toDouble() / audioMs) else "-"})")
                 dispatch(json)
             }
             closeSessionInternal()

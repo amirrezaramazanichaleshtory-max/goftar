@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: a plain text field for the emulator smoke test in CI. -->
+        <activity
+            android:name="app.goftar.debug.TestFieldActivity"
+            android:exported="true"
+            android:windowSoftInputMode="stateVisible|adjustResize" />
+    </application>
+</manifest>

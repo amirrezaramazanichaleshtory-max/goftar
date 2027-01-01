@@ -8,6 +8,7 @@ import app.goftar.data.GoftarDatabase
 import app.goftar.data.HistoryEntry
 import app.goftar.data.SettingsRepository
 import app.goftar.data.splitForms
+import app.goftar.diag.Diag
 import app.goftar.post.AiCleanup
 import app.goftar.post.DualPassMerger
 import app.goftar.post.Lexicon
@@ -64,6 +65,9 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
     private var onResult: ((String) -> Unit)? = null
     private var cancelled = false
     private var sessionSerial = 0
+    /** Stop pressed (or push-to-talk released) before the microphone was running: stop as soon as it starts. */
+    private var stopRequested = false
+    @Volatile private var lastLivePublish = 0L
 
     val isActive: Boolean get() = _state.value is DictationState.Recording || _state.value is DictationState.Processing
 
@@ -93,8 +97,10 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
      * Caller must hold RECORD_AUDIO.
      */
     fun start(pkg: String, onResult: (String) -> Unit) {
-        if (isActive) return
+        if (isActive) { Diag.log("dict", "start ignored: state=${_state.value.javaClass.simpleName}"); return }
+        val mySerial = synchronized(this) { stopRequested = false; cancelled = false; ++sessionSerial }
         _state.value = DictationState.Recording("", 0f, SystemClock.elapsedRealtime())
+        Diag.log("dict", "start pkg=$pkg")
         scope.launch {
             val s = settingsRepo.current()
             val lx = loadLexicon()
@@ -103,13 +109,14 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
             val st = WritingStyle.from(db.styles().get(pkg)?.style)
             val serial: Int
             synchronized(this@Dictation) {
+                if (mySerial != sessionSerial || cancelled) { Diag.log("dict", "start abandoned (cancelled during setup)"); return@launch }
                 settings = s; appPackage = pkg; style = st
                 dictTerms = dict.map { it.term }; snippets = sn
                 this@Dictation.onResult = onResult
-                committed.clear(); partial = emptyList(); cancelled = false
+                committed.clear(); partial = emptyList()
                 audio = if (s.dualPass && s.language == "fa") FloatArrayBuilder() else null
                 startedAt = SystemClock.elapsedRealtime()
-                serial = ++sessionSerial
+                serial = mySerial
             }
             val model = ModelManager.Model.from(s.model)
             val title = if (s.contextBiasing) dictTerms.joinToString(", ").ifBlank { null } else null
@@ -131,9 +138,15 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
                 onLevel = { rms -> level = rms; publishLive() },
                 onError = { fail(it) },
             )
-            if (_state.value !is DictationState.Recording) return@launch // the engine already failed
-            synchronized(this@Dictation) { recorder = rec }
-            if (!rec.start()) fail("microphone unavailable")
+            if (_state.value !is DictationState.Recording) return@launch // the engine already failed or it was cancelled
+            val stopNow = synchronized(this@Dictation) {
+                if (serial != sessionSerial || cancelled) { if (sessionSerial == serial + 1) engine.cancel(); return@launch } // no newer dictation: close our session
+                recorder = rec
+                stopRequested
+            }
+            if (!rec.start()) { fail("microphone unavailable"); return@launch }
+            Diag.log("dict", "recording (setup ${SystemClock.elapsedRealtime() - startedAt}ms)")
+            if (stopNow) { Diag.log("dict", "stop was pressed during setup"); stop() }
         }
     }
 
@@ -155,6 +168,10 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
     private fun publishLive() {
         val cur = _state.value
         if (cur !is DictationState.Recording) return
+        // At most ~12 updates a second: each one redraws the bubble on the main thread.
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastLivePublish < 80) return
+        lastLivePublish = now
         val raw = synchronized(this) { AsrJson.join(committed + partial) }
         val lx = lexicon
         val live = if (lx != null && settings.lexiconRestore) PostProcessor(lx).preview(raw, true) else raw
@@ -163,8 +180,15 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
 
     /** Stops recording and produces the final text. */
     fun stop() {
-        val rec = synchronized(this) { recorder.also { recorder = null } } ?: return
+        val rec = synchronized(this) {
+            val r = recorder
+            if (r == null && _state.value is DictationState.Recording) { stopRequested = true }
+            recorder = null
+            r
+        }
+        if (rec == null) { Diag.log("dict", "stop before mic was ready: deferred"); return }
         if (_state.value !is DictationState.Recording) return
+        Diag.log("dict", "stop after ${SystemClock.elapsedRealtime() - startedAt}ms")
         _state.value = DictationState.Processing
         scope.launch {
             rec.stop()
@@ -176,7 +200,8 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
     }
 
     fun cancel() {
-        val rec = synchronized(this) { cancelled = true; recorder.also { recorder = null } }
+        Diag.log("dict", "cancel")
+        val rec = synchronized(this) { cancelled = true; stopRequested = false; sessionSerial++; recorder.also { recorder = null } }
         scope.launch { rec?.stop() }
         engine.cancel()
         synchronized(this) { audio = null; committed.clear(); partial = emptyList() }
@@ -185,6 +210,7 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
 
     private fun fail(message: String) {
         Log.w("GoftarDictation", message)
+        Diag.log("dict", "failed: $message")
         val rec = synchronized(this) { recorder.also { recorder = null } }
         scope.launch { rec?.stop() }
         engine.cancel()
@@ -220,6 +246,7 @@ class Dictation(private val context: Context, private val engine: AsrEngine, pri
             usedAi = r.usedAi
             if (r.error != null) Log.w("GoftarDictation", "AI cleanup skipped: ${r.error}")
         }
+        Diag.log("dict", "final: ${raw.length} chars raw, ${text.length} chars out, ai=$usedAi")
         if (text.isBlank()) { _state.value = DictationState.Idle; return }
         val wordCount = text.split(Regex("\\s+")).count { it.any(Char::isLetterOrDigit) }
         settingsRepo.update { it.copy(statWords = it.statWords + wordCount, statSpeakingMs = it.statSpeakingMs + speakingMs, statSessions = it.statSessions + 1) }

@@ -17,6 +17,8 @@ import app.goftar.R
 import app.goftar.asr.DictationState
 import app.goftar.data.AppSettings
 import app.goftar.data.BankingPreset
+import app.goftar.diag.Diag
+import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,10 +46,14 @@ class GoftarAccessibilityService : AccessibilityService(), BubbleController.Call
     private var targetPackage: String = ""
     private val evaluate = Runnable { evaluateNow() }
     private var lastStandbyNotice = 0L
+    private var evaluatePending = false
+    private var lastEvaluate = 0L
+    private var lastReason = ""
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        Diag.log("a11y", "service connected")
         bubble = BubbleController(this, this)
         inserter = TextInserter(this)
         scope.launch { app.settings.flow.collectLatest { settings = it; scheduleEvaluate() } }
@@ -56,13 +62,19 @@ class GoftarAccessibilityService : AccessibilityService(), BubbleController.Call
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         when (event?.eventType) {
-            AccessibilityEvent.TYPE_VIEW_FOCUSED,
+            AccessibilityEvent.TYPE_VIEW_FOCUSED -> {
+                // Some apps (WebViews, Compose, some Samsung fields) report no input focus to findFocus: keep the source.
+                event.source?.let { src -> if (src.isEditable) lastEditableSource = src }
+                scheduleEvaluate()
+            }
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
             AccessibilityEvent.TYPE_WINDOWS_CHANGED,
             AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED,
             AccessibilityEvent.TYPE_VIEW_CLICKED -> scheduleEvaluate()
         }
     }
+
+    private var lastEditableSource: AccessibilityNodeInfo? = null
 
     override fun onInterrupt() {}
 
@@ -75,26 +87,66 @@ class GoftarAccessibilityService : AccessibilityService(), BubbleController.Call
         super.onDestroy()
     }
 
+    /**
+     * Throttled, not debounced: the old debounce was pushed back by every keystroke's selection event, so while typing
+     * the bubble often never appeared. Now it runs at most every 150 ms and always within 150 ms of an event.
+     */
     private fun scheduleEvaluate() {
-        main.removeCallbacks(evaluate)
-        main.postDelayed(evaluate, 120)
+        if (evaluatePending) return
+        evaluatePending = true
+        val wait = (150 - (SystemClock.uptimeMillis() - lastEvaluate)).coerceIn(30, 150)
+        main.postDelayed(evaluate, wait)
     }
 
     /** Decides whether the bubble should be on screen right now. */
     private fun evaluateNow() {
+        evaluatePending = false
+        lastEvaluate = SystemClock.uptimeMillis()
+        Diag.timed("a11y", "evaluate", 30) { evaluateInner() }
+    }
+
+    private fun focusedEditable(): AccessibilityNodeInfo? {
+        findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.let { return it }
+        // Fallback 1: input focus inside each app window (findFocus only looks at the active window).
+        try {
+            for (w in windows) {
+                if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
+                w.root?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.let { return it }
+            }
+        } catch (_: Throwable) {}
+        // Fallback 2: the editable view that last reported focus, if it is still focused.
+        val last = lastEditableSource ?: return null
+        return if (last.refresh() && last.isFocused && last.isEditable) last else null
+    }
+
+    private fun evaluateInner() {
         val dictating = app.dictation.isActive
-        val node = findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+        val node = focusedEditable()
         val pkg = node?.packageName?.toString() ?: rootInActiveWindow?.packageName?.toString() ?: ""
         val ime = imeBounds()
         val editable = node != null && node.isEditable && !isPassword(node)
-        val allowed = editable && !isExcluded(pkg) && System.currentTimeMillis() >= settings.snoozeUntil
+        val snoozed = System.currentTimeMillis() < settings.snoozeUntil
+        val excluded = isExcluded(pkg)
+        val allowed = editable && !excluded && !snoozed
         focusedNode = if (editable) node else null
         focusedPackage = pkg
+        val reason = when {
+            dictating -> "dictating"
+            node == null -> "no focused field"
+            !node.isEditable -> "focused view not editable"
+            isPassword(node) -> "password field"
+            excluded -> "excluded app"
+            snoozed -> "snoozed"
+            ime == null -> "keyboard not detected"
+            else -> "show"
+        }
+        if (reason != lastReason) { lastReason = reason; Diag.log("a11y", "bubble: $reason (pkg=$pkg)") }
 
         if (dictating) return // keep the bubble while a dictation runs, even if the keyboard closes
         if (allowed && ime != null) {
             val wasShown = bubble.isShown
             bubble.show(settings.bubbleSizeDp, settings.bubbleX, settings.bubbleY, ime.top)
+            if (!bubble.isShown) Diag.log("a11y", "bubble: window could not be added")
             if (!wasShown) {
                 app.dictation.preload() // load the model as soon as the bubble appears
                 if (!MicService.running && hasMic() && System.currentTimeMillis() - lastStandbyNotice > 10 * 60_000) {
@@ -109,7 +161,8 @@ class GoftarAccessibilityService : AccessibilityService(), BubbleController.Call
     }
 
     private fun imeBounds(): Rect? {
-        for (w in windows) {
+        val all = try { windows } catch (t: Throwable) { Diag.log("a11y", "windows unavailable: ${t.message}"); return null }
+        for (w in all) {
             if (w.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
                 val r = Rect(); w.getBoundsInScreen(r)
                 if (r.height() > 0) return r

@@ -127,6 +127,8 @@ JNIEXPORT jint JNICALL FN(pinAndSetThreads)(JNIEnv *env, jclass cls, jlong model
     (void)env; (void)cls;
     int big = pin_to_big_cores();
     int n = big > 0 ? big : 1;
+    /* Leave one big core free for the UI and the audio thread, or the bubble stutters while decoding. */
+    if (n >= 3) n -= 1;
     if (maxThreads > 0 && n > maxThreads) n = maxThreads;
     tinyasr_set_threads((tinyasr_models *)(intptr_t)models, (uint32_t)n);
     return n;

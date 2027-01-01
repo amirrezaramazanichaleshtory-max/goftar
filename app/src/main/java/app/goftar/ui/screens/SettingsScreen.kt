@@ -1,5 +1,8 @@
 package app.goftar.ui.screens
 
+import app.goftar.diag.Diag
+import app.goftar.service.GoftarAccessibilityService
+import app.goftar.service.MicService
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -97,7 +100,7 @@ fun SettingsScreen(app: GoftarApp, s: AppSettings, onNavigate: (Screen) -> Unit)
 
         SectionCard("حباب") {
             Text("اندازه: ${s.bubbleSizeDp.toLong().faDigits()}")
-            Slider(value = s.bubbleSizeDp.toFloat(), onValueChange = { v -> set { it.copy(bubbleSizeDp = v.toInt()) } }, valueRange = 40f..96f)
+            CommitSlider(value = s.bubbleSizeDp.toFloat(), valueRange = 40f..96f) { v -> set { it.copy(bubbleSizeDp = v.toInt()) } }
             Text("حباب را بکشید تا جابه‌جا شود، روی ✕ رها کنید تا یک ساعت پنهان شود، با دو انگشت بزرگ و کوچکش کنید.", style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { set { it.copy(bubbleX = -1, bubbleY = -1, snoozeUntil = 0) } }) { Text("بازنشانی جای حباب") }
         }
@@ -106,10 +109,10 @@ fun SettingsScreen(app: GoftarApp, s: AppSettings, onNavigate: (Screen) -> Unit)
 
         SectionCard("کارایی") {
             Text("آزاد کردن مدل پس از ${s.idleReleaseSec.toLong().faDigits()} ثانیه بی‌کاری")
-            Slider(value = s.idleReleaseSec.toFloat(), onValueChange = { v -> set { it.copy(idleReleaseSec = v.toInt()) } }, valueRange = 15f..600f)
+            CommitSlider(value = s.idleReleaseSec.toFloat(), valueRange = 15f..600f) { v -> set { it.copy(idleReleaseSec = v.toInt()) } }
             SwitchRow("حالت کم‌مصرف", "پردازنده‌ی کمتر، دقت کمی پایین‌تر", s.lowCpu) { v -> set { it.copy(lowCpu = v) } }
             Text("پهنای جست‌وجو (beam): ${if (s.beam == 0) "پیش‌فرض" else s.beam.toLong().faDigits()}")
-            Slider(value = s.beam.toFloat(), onValueChange = { v -> set { it.copy(beam = v.toInt()) } }, valueRange = 0f..8f, steps = 7)
+            CommitSlider(value = s.beam.toFloat(), valueRange = 0f..8f, steps = 7) { v -> set { it.copy(beam = v.toInt()) } }
             Text("رشته‌ها: ${app.engine.threads.toLong().faDigits()} · زمان بارگذاری: ${app.engine.lastLoadMs.faDigits()} میلی‌ثانیه", style = MaterialTheme.typography.bodySmall)
         }
 
@@ -122,6 +125,21 @@ fun SettingsScreen(app: GoftarApp, s: AppSettings, onNavigate: (Screen) -> Unit)
         SectionCard("درباره") {
             Text("گفتار بدون هیچ آماری کار می‌کند. صدا هرگز ذخیره یا آپلود نمی‌شود. تشخیص گفتار: tinyasr (Apache 2.0) با Silero VAD (MIT). قلم: وزیرمتن (OFL).", style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = { set { it.copy(onboardingDone = false) } }) { Text("نمایش دوباره‌ی راهنمای شروع") }
+            OutlinedButton(onClick = {
+                scope.launch {
+                    val extra = "Native: ${if (app.engine.isNativeAvailable) "ok" else app.engine.nativeError}; threads=${app.engine.threads}; load=${app.engine.lastLoadMs}ms; " +
+                        "a11y service=${GoftarAccessibilityService.instance != null}; mic service=${MicService.running}; " +
+                        "settings: lang=${s.language} model=${s.model} dual=${s.dualPass} ai=${s.aiEnabled} bubble=${s.bubbleSizeDp}dp snoozedUntil=${s.snoozeUntil}"
+                    val report = withContext(Dispatchers.IO) { Diag.report(ctx, extra) }.take(200_000)
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(android.content.Intent.EXTRA_SUBJECT, "Goftar debug report")
+                        putExtra(android.content.Intent.EXTRA_TEXT, report)
+                    }
+                    ctx.startActivity(android.content.Intent.createChooser(send, "ارسال گزارش عیب‌یابی"))
+                }
+            }, Modifier.fillMaxWidth()) { Text("ارسال گزارش عیب‌یابی") }
+            Text("گزارش فقط زمان‌ها، وضعیت‌ها و خطاهای خود گفتار را دارد؛ متن دیکته و صدا در آن نیست.", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -148,7 +166,7 @@ private fun AiSection(s: AppSettings, set: ((AppSettings) -> AppSettings) -> Uni
             OutlinedTextField(model, { model = it }, Modifier.fillMaxWidth(), label = { Text("مدل") }, singleLine = true)
             OutlinedTextField(key, { key = it }, Modifier.fillMaxWidth(), label = { Text("کلید API") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
             Text("مهلت: ${(s.aiTimeoutMs / 1000).toLong().faDigits()} ثانیه")
-            Slider(value = s.aiTimeoutMs.toFloat(), onValueChange = { v -> set { it.copy(aiTimeoutMs = v.toInt()) } }, valueRange = 2000f..20000f)
+            CommitSlider(value = s.aiTimeoutMs.toFloat(), valueRange = 2000f..20000f) { v -> set { it.copy(aiTimeoutMs = v.toInt()) } }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { set { it.copy(aiBaseUrl = url.trim(), aiModel = model.trim(), aiKey = key.trim()) } }) { Text("ذخیره") }
                 OutlinedButton(onClick = {
@@ -189,4 +207,11 @@ private fun ExcludedAppsSection(s: AppSettings, set: ((AppSettings) -> AppSettin
         },
         confirmButton = { TextButton(onClick = { open = false }) { Text("بستن") } },
     )
+}
+
+/** Slider that shows its value while dragging and saves only when the finger lifts (saving every frame made it lag). */
+@Composable
+private fun CommitSlider(value: Float, valueRange: ClosedFloatingPointRange<Float>, steps: Int = 0, onCommit: (Float) -> Unit) {
+    var local by remember(value) { mutableStateOf(value) }
+    Slider(value = local, onValueChange = { local = it }, onValueChangeFinished = { onCommit(local) }, valueRange = valueRange, steps = steps)
 }

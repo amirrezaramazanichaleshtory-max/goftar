@@ -116,7 +116,8 @@ class BubbleController(private val service: AccessibilityService, private val ca
         }
         anchoredToRight = lp.x > screenSize().width() / 2
         attachTouch(micView, container, lp)
-        try { wm.addView(container, lp) } catch (t: Throwable) { return }
+        try { wm.addView(container, lp) } catch (t: Throwable) { app.goftar.diag.Diag.log("bubble", "addView failed: ${t.javaClass.simpleName} ${t.message}"); return }
+        app.goftar.diag.Diag.log("bubble", "shown at ${lp.x},${lp.y} size=${sizeDp}dp")
         root = container; mic = micView; panel = panelView; liveText = text; wave = waveView; params = lp
         updatePanelSide()
     }
@@ -136,15 +137,21 @@ class BubbleController(private val service: AccessibilityService, private val ca
     }
 
     fun setMode(mode: MicBubbleView.Mode) {
-        mic?.mode = mode
+        val m = mic ?: return
+        // Called for every live-text update: rebuilding the layout each time made the bubble freeze and lag.
+        if (m.mode == mode) return
+        m.mode = mode
         val showPanel = mode == MicBubbleView.Mode.RECORDING
-        panel?.visibility = if (showPanel) View.VISIBLE else View.GONE
+        val p = panel
+        val panelChanged = p != null && (p.visibility == View.VISIBLE) != showPanel
+        p?.visibility = if (showPanel) View.VISIBLE else View.GONE
         if (!showPanel) { liveText?.text = ""; wave?.reset() }
-        updatePanelSide()
+        if (panelChanged) updatePanelSide()
     }
 
     fun setLive(text: String, level: Float) {
-        liveText?.text = text
+        val tv = liveText
+        if (tv != null && tv.text.toString() != text) tv.text = text
         wave?.push(level)
         mic?.level = level
     }

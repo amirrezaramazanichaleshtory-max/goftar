@@ -19,6 +19,7 @@ class GoftarApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        app.goftar.diag.Diag.init(this)
         models = ModelManager(this)
         engine = AsrEngine(models)
         settings = SettingsRepository(this)
